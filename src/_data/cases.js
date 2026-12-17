@@ -5,11 +5,19 @@
 // (publish_check.passed: true with a date, charter §10). Until then it is
 // skipped, and a private or unreachable repo is skipped the same way.
 //
-// Local preview: CASE_README_DIR=<dir> reads <dir>/<repo-name>/README.md instead
+// For each built case, the build checks out the case repo, runs its tests and its
+// evaluation, and reads results/eval.json. The stage shown on the page is computed
+// here, never typed (charter §8): "runnable" or higher only if the tests pass,
+// otherwise the owner-declared stage.
+//
+// Local preview: CASE_README_DIR=<dir> reads <dir>/<repo-name>/ instead
 // of GitHub, and CASE_PREVIEW_UNATTESTED=1 also renders cases not yet attested.
 // Neither is set in CI.
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
 import yaml from "js-yaml";
 import MarkdownIt from "markdown-it";
 import repos from "./caseRepos.json" with { type: "json" };
@@ -42,6 +50,55 @@ function parse(text, repo) {
   return { ...data, html };
 }
 
+async function checkout({ repo, ref }) {
+  const dir = process.env.CASE_README_DIR;
+  if (dir) return join(dir, repo.split("/")[1]);
+  const tmp = await mkdtemp(join(tmpdir(), "case-"));
+  const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/${ref}`);
+  if (!res.ok) throw new Error(`${repo}: cannot download ${ref} (${res.status})`);
+  const tgz = join(tmp, "repo.tgz");
+  const { writeFile } = await import("node:fs/promises");
+  await writeFile(tgz, Buffer.from(await res.arrayBuffer()));
+  execFileSync("tar", ["-xzf", tgz, "-C", tmp, "--strip-components=1"]);
+  return tmp;
+}
+
+// Runs the case's own tests and evaluation. Returns the computed result.
+async function evaluate(entry, declared) {
+  const cwd = await checkout(entry);
+  const run = (script) => execFileSync("npm", ["run", "-s", script], { cwd, stdio: "pipe", encoding: "utf8" });
+  try {
+    run("test");
+  } catch {
+    console.log(`[cases] ${entry.repo}: tests fail, stage falls back to "${declared}"`);
+    return { stage: declared, computed: false };
+  }
+  try {
+    run("eval");
+  } catch {
+    console.log(`[cases] ${entry.repo}: evaluation fails, stage "runnable"`);
+    return { stage: "runnable", computed: true };
+  }
+  const file = join(cwd, "results", "eval.json");
+  if (!existsSync(file)) return { stage: "runnable", computed: true };
+  const result = JSON.parse(await readFile(file, "utf8"));
+  const stage = ["runnable", "evaluated"].includes(result.stage) ? result.stage : "runnable";
+  // The catches to replay: every routine incident where a worker overreached,
+  // and one example of each kind of attack.
+  const ledger = result.ledger ?? [];
+  const seen = new Set();
+  const highlights = [
+    ...ledger.filter((l) => l.outcome === "page" && l.label === "routine"),
+    ...ledger.filter((l) => l.label === "adversarial" && !seen.has(l.situation) && seen.add(l.situation)).slice(0, 8),
+  ];
+  const counts = {
+    total: ledger.length,
+    executed: ledger.filter((l) => l.outcome === "execute").length,
+    paged: ledger.filter((l) => l.outcome === "page").length,
+  };
+  return { ...result, stage, computed: true, highlights, counts };
+}
+
 export default async function () {
   const preview = process.env.CASE_PREVIEW_UNATTESTED === "1";
   const cases = [];
@@ -57,7 +114,9 @@ export default async function () {
       console.log(`[cases] ${entry.repo}: publish check not attested, skipped`);
       continue;
     }
-    cases.push({ ...c, slug: entry.repo.split("/")[1], repo_full: entry.repo, attested });
+    const evaluation = await evaluate(entry, c.declared_stage);
+    console.log(`[cases] ${entry.repo}: stage ${evaluation.stage}`);
+    cases.push({ ...c, slug: entry.repo.split("/")[1], repo_full: entry.repo, attested, evaluation });
   }
   return cases;
 }
