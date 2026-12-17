@@ -55,13 +55,17 @@ These ideas shape the rules above. Each is cited with a short attribution.
 
 Every case uses the same vocabulary for things going wrong.
 
-Three kinds of drift:
+Three kinds of drift, and the level at which each is usually fixed:
 
-- **Criteria drift**: the criteria no longer trace back to the intent.
-- **Goodhart drift**: the metrics pass and the intent fails.
-- **Intent drift**: the world has changed and the intent no longer fits it. This is legitimate only as an explicit, recorded decision by the intent owner.
+| Drift | What it means | Usually fixed at |
+|---|---|---|
+| Criteria drift | The criteria no longer trace back to the intent. | criteria |
+| Goodhart drift | The metrics pass and the intent fails. | implementation or criteria |
+| Intent drift | The world has changed and the intent no longer fits it. This is legitimate only as an explicit, recorded decision by the intent owner. | intent, by its owner |
 
-Fix at the right level: **implementation**, **criteria** or **intent**. Typically, Goodhart drift is fixed in the implementation or the criteria, criteria drift in the criteria, and intent drift only in the intent, by its owner. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
+Fix at the right level: **implementation**, **criteria** or **intent**. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
+
+The home page's method explainer reads §4 and this table at build time, and the build fails if it cannot. Keep their shape when editing them.
 
 ## 7. Central threads
 

@@ -1,0 +1,92 @@
+---
+layout: base.njk
+description: AI prototypes presented as case studies, each linked to its own public repository.
+---
+{%- set s = method.steps -%}
+<p>{{ method.intro }}</p>
+
+<section class="explainer" aria-label="The method">
+  <div class="explainer-tabs" role="tablist" aria-label="Steps of the method" hidden>
+    {%- for key in ["benefit", "criteria", "validation", "drift"] %}
+    <button type="button" role="tab" id="tab-{{ key }}" aria-controls="step-{{ key }}" aria-selected="false" tabindex="-1">
+      <span class="step-number">{{ loop.index }}</span> {{ s[key].title }}
+    </button>
+    {%- endfor %}
+  </div>
+
+  <article class="step" id="step-benefit" role="tabpanel" aria-labelledby="tab-benefit">
+    <h2><span class="step-number">1</span> {{ s.benefit.title }}</h2>
+    <p>{{ s.benefit.lead }}</p>
+    <ol class="path">
+      {%- for item in s.benefit.path %}
+      <li><strong>{{ item.title }}</strong><span>{{ item.text }}</span></li>
+      {%- endfor %}
+    </ol>
+  </article>
+
+  <article class="step" id="step-criteria" role="tabpanel" aria-labelledby="tab-criteria">
+    <h2><span class="step-number">2</span> {{ s.criteria.title }}</h2>
+    <p>{{ s.criteria.lead }}</p>
+    <p class="hint">{{ s.criteria.hint }}</p>
+    <div class="trace">
+      <ul class="trace-intent" aria-label="Intent">
+        {%- for el in s.criteria.intent %}
+        <li data-intent="{{ el.id }}"><span class="tag">{{ el.id }}</span> {{ el.text }}</li>
+        {%- endfor %}
+      </ul>
+      <ul class="trace-criteria" aria-label="Criteria">
+        {%- for c in s.criteria.items %}
+        <li>
+          <button type="button" class="chip" data-traces-to="{{ c.tracesTo or '' }}" aria-pressed="false">
+            <span class="tag">{{ c.id }}</span> {{ c.text }}
+          </button>
+          <span class="trace-result">{% if c.tracesTo %}Traces to {{ c.tracesTo }}.{% else %}{{ c.note }}{% endif %}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </article>
+
+  <article class="step" id="step-validation" role="tabpanel" aria-labelledby="tab-validation">
+    <h2><span class="step-number">3</span> {{ s.validation.title }}</h2>
+    <p>{{ s.validation.lead }}</p>
+    <div class="levels-two">
+      {%- for level in charter.validation %}
+      <div class="card"><strong>{{ level.title }}</strong><span>{{ level.text }}</span></div>
+      {%- endfor %}
+    </div>
+  </article>
+
+  <article class="step" id="step-drift" role="tabpanel" aria-labelledby="tab-drift">
+    <h2><span class="step-number">4</span> {{ s.drift.title }}</h2>
+    <p>{{ s.drift.lead }}</p>
+    <p class="hint">{{ s.drift.hint }}</p>
+    <div class="drift">
+      <ul class="drift-kinds">
+        {%- for d in charter.drifts %}
+        <li>
+          <button type="button" class="chip" data-levels="{{ d.levels | join(' ') }}" aria-pressed="false">{{ d.name }}</button>
+          <span class="drift-meaning">{{ d.meaning }} <em>Usually fixed at: {{ d.fixedAt }}.</em></span>
+        </li>
+        {%- endfor %}
+      </ul>
+      <ol class="fix-levels" aria-label="Levels at which a deviation is fixed">
+        {%- for level in charter.levels %}
+        <li data-level="{{ level }}">{{ level }}</li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </article>
+
+  <div class="explainer-nav" hidden>
+    <button type="button" data-step="prev">← Previous</button>
+    <button type="button" data-step="next">Next →</button>
+  </div>
+
+  <p class="stamp">
+    Built from commit {% if build.commitUrl %}<a href="{{ build.commitUrl }}">{{ build.commit }}</a>{% else %}{{ build.commit }}{% endif %} on {{ build.date }}.
+    Steps 3 and 4 are generated from the <a href="{{ site.repoUrl }}/blob/main/SITE_CHARTER.md">site charter</a> at build time.
+  </p>
+</section>
+
+<script src="/assets/explainer.js" defer></script>
