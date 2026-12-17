@@ -6,7 +6,6 @@ Live site: https://serbantica.github.io/
 
 - [`SITE_CHARTER.md`](SITE_CHARTER.md): the site's constitution: principles, rules and decisions.
 - [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md): the structure every case study follows.
-- [`BACKLOG.md`](BACKLOG.md): ideas for case studies.
 
 Built with [Eleventy](https://www.11ty.dev/) and deployed to GitHub Pages by GitHub Actions. Build locally with `npm ci && npm run build`.
 

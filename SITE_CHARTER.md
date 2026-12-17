@@ -98,7 +98,7 @@ Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md). Each case repo's READ
 1. a clear benefit for a specific beneficiary, and
 2. criteria that can be verified in use, not only in development.
 
-It must also pass the publish rule (§10). Ideas are tracked in [`BACKLOG.md`](BACKLOG.md).
+Ideas at an early stage are kept in a private backlog, outside this repo. An idea enters this repo only as a case, and from that moment the publish rule (§10) applies to it.
 
 ## 10. Publish rule
 
@@ -110,7 +110,7 @@ Every case, page and post is checked against this rule before it is published:
 
 Because point 3 rests on a private list, the publish check cannot be computed in this public repo. "Publish check passed" is therefore an **attestation by the owner**, recorded with its date. It is the one fixed field that is declared rather than computed, and it says so openly.
 
-`BACKLOG.md` is public too, so the rule applies to every backlog entry, already at idea stage.
+The rule applies from the moment a case enters this repo. The idea backlog is kept privately, outside this repo.
 
 ## 11. Hosting and architecture
 
@@ -124,7 +124,7 @@ Because point 3 rests on a private list, the publish check cannot be computed in
 
 Phases are a sequence, not dates. Each starts when the previous one is done.
 
-- **Phase 0**: charter, case template, backlog, published skeleton.
+- **Phase 0**: charter, case template, backlog (kept privately), published skeleton.
 - **Phase 1**: home and positioning page, and the first case study.
 - **Phase 2**: further cases, and possibly a short "important AI news" brief, written by the owner from a separate digest that is not part of this repo.
 
