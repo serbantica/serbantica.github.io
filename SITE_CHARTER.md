@@ -137,7 +137,7 @@ Phases are a sequence, not dates. Each starts when the previous one is done.
 - Changes go through pull requests. The owner reviews and merges. Nothing is pushed straight to `main`.
 - When a decision is ambiguous, ask the owner instead of inventing. This applies above all to public text about the owner.
 - Keep it simple. Owner time is limited and irregular.
-- The tagline is not decided yet. A placeholder is used until it is.
+- The headline and tagline are the owner's decision (2026-12-17) and live in `src/_data/site.json`. They change only when the owner decides.
 
 ## 14. Changing this charter
 
