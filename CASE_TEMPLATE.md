@@ -1,6 +1,14 @@
 # Case Template
 
-Every case study follows this structure. It is written as the **README of the case's own repo**, and the site page is generated from that README. The README is the single source of the case, so the site page is never edited separately.
+Every case study follows the author's **P-C-F-R-O** structure:
+
+- **P — Problem**: the benefit and the beneficiary, and the intent behind them.
+- **C — Criteria**: measurable thresholds derived from the benefit, defined before any technology choice.
+- **F — Flow**: the flow and architecture, with replaceable parts visibly marked.
+- **R — Result**: what was measured, always including validation of the criteria in use.
+- **O — Only if asked**: technical detail. It lives in the repo, and the page only points to it.
+
+Each case is written as the **README of the case's own repo**, and the site page is generated from that README. The README is the single source of the case, so the site page is never edited separately.
 
 The README shows the **current state** of the case. Its **history** lives in log files in the case repo, linked from the README: the intent change log, the criteria change log and the details of the human-agreement checks for automated judges (see [Log files](#log-files) below).
 
@@ -41,7 +49,7 @@ publish_check:
 
 > <One-sentence summary, same as in the front matter.>
 
-## P — Benefit and beneficiary
+## P — Problem: benefit and beneficiary
 
 **Beneficiary:** <who, specifically. A role or a person-type, not "users".>
 
@@ -90,7 +98,7 @@ flowchart LR
 |---|---|---|---|
 | | | yes / no | |
 
-## R — Results
+## R — Result
 
 - **Stage:** <shown from CI; see the badge above>
 - **Criteria results:**
@@ -105,7 +113,7 @@ flowchart LR
 - **Swap demo (required on the benefit-invariant thread):** <what part was replaced, the criteria results before and after, and whether the benefit held>
 - **Limits:** <what this case does not show>
 
-## O — Technical detail
+## O — Only if asked: technical detail
 
 <!-- Pointers only. The technical detail lives in the repo, not on the page. -->
 

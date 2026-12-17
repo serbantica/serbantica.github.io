@@ -92,7 +92,7 @@ Rules:
 
 ## 9. Case studies
 
-Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
+Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md), which uses the author's P-C-F-R-O structure: **Problem** (benefit and beneficiary), **Criteria**, **Flow** (flow and architecture), **Result**, and **Only if asked** (technical detail, which lives in the repo). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
 
 **Idea filter.** An idea qualifies as a case if it has:
 1. a clear benefit for a specific beneficiary, and
