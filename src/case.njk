@@ -1,0 +1,24 @@
+---
+pagination:
+  data: cases
+  size: 1
+  alias: c
+permalink: "cases/{{ c.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ c.title }}"
+  description: "{{ c.summary }}"
+---
+<article class="case">
+  {% if not c.attested %}<p class="preview-note">Preview only: the publish check is not attested.</p>{% endif %}
+  <h1>{{ c.title }}</h1>
+  <p class="case-summary">{{ c.summary }}</p>
+  <dl class="case-meta">
+    <dt>Thread</dt><dd>{{ c.thread }}</dd>
+    <dt>Sector</dt><dd>{{ c.sector }}</dd>
+    <dt>Stage</dt><dd>declared: {{ c.declared_stage }}; computed stage in the <a href="https://github.com/{{ c.repo_full }}/actions">case repo's CI</a></dd>
+    <dt>Intent owner</dt><dd>{{ c.intent_owner }}</dd>
+    <dt>Repository</dt><dd><a href="{{ c.repo }}">{{ c.repo_full }}</a></dd>
+  </dl>
+  {{ c.html | safe }}
+</article>
