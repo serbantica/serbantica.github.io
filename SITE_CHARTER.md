@@ -75,7 +75,7 @@ Each case declares exactly one central thread. Threads become tags or sections o
 |---|---|---|
 | Benefit as invariant | `benefit-invariant` | Technology is replaceable. Cases on this thread include a **swap demo**: one part is replaced, and the metrics show whether the benefit held. |
 | Multi-agent flows | `multi-agent-flows` | Multi-agent AI flow automation with tools. |
-| HMAI (Human + AI workers) | `hmai` | How humans and AI agents share real work: where handoffs happen and which decisions stay human. |
+| Human + AI work | `human-ai` | How humans and AI agents share real work: where handoffs happen and which decisions stay human. |
 
 More threads may be added by amending this charter.
 
