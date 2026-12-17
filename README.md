@@ -10,4 +10,4 @@ Live site: https://serbantica.github.io/
 
 Built with [Eleventy](https://www.11ty.dev/) and deployed to GitHub Pages by GitHub Actions. Build locally with `npm ci && npm run build`.
 
-Text is licensed under [CC BY 4.0](LICENSE-CONTENT), code under the [MIT License](LICENSE).
+Text is licensed under [CC BY-NC 4.0](LICENSE-CONTENT), code under the [MIT License](LICENSE).

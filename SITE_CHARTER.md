@@ -141,4 +141,4 @@ This charter is the intent of the site, so it follows its own rule: it changes o
 
 ## 15. Licensing
 
-Written content (this charter, the case template, case texts and site pages) is licensed under [CC BY 4.0](LICENSE-CONTENT). Code (site source, build configuration and workflows) is licensed under the [MIT License](LICENSE).
+Written content (this charter, the case template, case texts and site pages) is licensed under [CC BY-NC 4.0](LICENSE-CONTENT). Code (site source, build configuration and workflows) is licensed under the [MIT License](LICENSE).
