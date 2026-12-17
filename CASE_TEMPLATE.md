@@ -26,6 +26,8 @@ How to use it:
 2. Fill the front matter and every section. Delete the guidance comments (`<!-- ... -->`).
 3. Keep the section headings exactly as written: the site generator relies on them.
 4. Create the three log files in the case repo's `docs/` folder, from the skeletons under [Log files](#log-files).
+5. Fill the case repo's **About** box on GitHub (gear icon on the repo page): the description is the front matter's `summary`, and the website is the case page, `https://serbantica.github.io/cases/<repo>/`. This is a manual step: GitHub keeps these fields in the repo settings, not in a file.
+6. Add the repo to [`src/_data/caseRepos.json`](src/_data/caseRepos.json) in this repo. The case page is built only once the README attests the publish check.
 
 ## README
 
