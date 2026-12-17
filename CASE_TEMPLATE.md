@@ -33,7 +33,8 @@ How to use it:
 ---
 title: ""                  # Short name of the case
 summary: ""                # One sentence: who benefits, and how
-thread: ""                 # One of: benefit-invariant | multi-agent-flows | hmai
+thread: ""                 # One of: benefit-invariant | multi-agent-flows | human-ai
+sector: ""                 # The sector the case is set in. No two consecutive cases share a sector
 declared_stage: concept    # Owner-declared only: concept | decision-model
 repo: ""                   # https://github.com/<owner>/<case-repo>
 intent_owner: ""           # Who holds the mandate to change the intent
