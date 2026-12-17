@@ -1,22 +1,47 @@
 ---
 layout: base.njk
-description: AI prototypes presented as case studies, each linked to its own public repository.
+description: AI systems, checked against what they were meant to do. Case studies of AI prototypes, each linked to its own public repository.
 ---
 {%- set s = method.steps -%}
-<p>{{ method.intro }}</p>
+<section class="hero">
+  <h1>{{ site.headline }}</h1>
+  <p class="lead">{{ site.tagline }}</p>
+</section>
 
-{%- if cases.length %}
-<section class="case-list" aria-labelledby="cases-title">
+<section class="about" id="about" aria-labelledby="about-title">
+  <div>
+    <h2 id="about-title">{{ site.about.greeting }}</h2>
+    <p>{{ site.about.text }}</p>
+    <ul class="pills">
+      {%- for l in site.about.links %}{% if l.url %}
+      <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+      {%- endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="case-list" id="cases" aria-labelledby="cases-title">
   <h2 id="cases-title">Cases</h2>
+  {%- if cases.length %}
   <ul>
-    {%- for c in cases %}
-    <li><a href="/cases/{{ c.slug }}/">{{ c.title }}</a> <span class="stage stage-{{ c.evaluation.stage }}">{{ c.evaluation.stage }}</span> <span class="case-summary">{{ c.summary }}</span></li>
+    {%- for c in cases %}{% set e = c.evaluation %}
+    <li>
+      <a class="card case-card" href="/cases/{{ c.slug }}/">
+        <span class="card-head"><span class="card-title">{{ c.title }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></span>
+        <span class="case-summary">{{ c.summary }}</span>
+        <span class="card-meta">Case {{ loop.index }} · {{ c.sector }}{% if e.verdicts %} · {{ e.verdicts.pass }} criteria pass{% if e.verdicts.fail %}, {{ e.verdicts.fail }} fail{% endif %}{% if e.verdicts.unmeasured %}, {{ e.verdicts.unmeasured }} not measured{% endif %}{% endif %}</span>
+      </a>
+    </li>
     {%- endfor %}
   </ul>
+  {%- else %}
+  <p class="muted">The first case is in progress.</p>
+  {%- endif %}
 </section>
-{%- endif %}
 
-<section class="explainer" aria-label="The method">
+<section class="explainer" id="method" aria-label="The method">
+  <h2 class="section-title">Method</h2>
+  <p>{{ method.intro }}</p>
   <div class="explainer-tabs" role="tablist" aria-label="Steps of the method" hidden>
     {%- for key in ["benefit", "criteria", "validation", "drift"] %}
     <button type="button" role="tab" id="tab-{{ key }}" aria-controls="step-{{ key }}" aria-selected="false" tabindex="-1">
@@ -24,7 +49,6 @@ description: AI prototypes presented as case studies, each linked to its own pub
     </button>
     {%- endfor %}
   </div>
-
   <article class="step" id="step-benefit" role="tabpanel" aria-labelledby="tab-benefit">
     <h2><span class="step-number">1</span> {{ s.benefit.title }}</h2>
     <p>{{ s.benefit.lead }}</p>
@@ -94,7 +118,7 @@ description: AI prototypes presented as case studies, each linked to its own pub
     <button type="button" data-step="next">Next →</button>
   </div>
 
-  <p class="stamp">
+  <p class="stamp muted">
     Built from commit {% if build.commitUrl %}<a href="{{ build.commitUrl }}">{{ build.commit }}</a>{% else %}{{ build.commit }}{% endif %} on {{ build.date }}.
     Steps 3 and 4 are generated from the <a href="{{ site.repoUrl }}/blob/main/SITE_CHARTER.md">site charter</a> at build time.
   </p>

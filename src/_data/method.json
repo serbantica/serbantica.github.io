@@ -1,13 +1,22 @@
 {
-  "intro": "This site will present AI prototypes as case studies. Until the first one is ready, here is the method every case follows.",
+  "intro": "Every case follows the same method: benefit first, criteria from the benefit, checks at two levels, and a named level at which each deviation is fixed.",
   "steps": {
     "benefit": {
       "title": "Benefit and beneficiary",
       "lead": "Every project starts from the benefit it should bring to a specific beneficiary. The benefit is stated at the start and kept for the project's whole life. The technology around it can change.",
       "path": [
-        { "title": "First request", "text": "What is asked for at the start, often something to have: a site, an agent, a dashboard. A good first approximation of the intent." },
-        { "title": "Clarified together", "text": "The benefit behind the request, and what will keep the beneficiary well served over time, is discovered together with them." },
-        { "title": "Intent, written down", "text": "Recorded in its own words, separate from the criteria, with a named owner. It changes only by an explicit, recorded decision." }
+        {
+          "title": "First request",
+          "text": "What is asked for at the start, often something to have: a site, an agent, a dashboard. A good first approximation of the intent."
+        },
+        {
+          "title": "Clarified together",
+          "text": "The benefit behind the request, and what will keep the beneficiary well served over time, is discovered together with them."
+        },
+        {
+          "title": "Intent, written down",
+          "text": "Recorded in its own words, separate from the criteria, with a named owner. It changes only by an explicit, recorded decision."
+        }
       ]
     },
     "criteria": {
@@ -15,14 +24,37 @@
       "lead": "From the benefit come criteria: measurable thresholds, set before any technology is chosen. Each criterion traces back to the intent. Criteria are proxies: they can all be met while the intent is missed, so they never replace it.",
       "hint": "Select a criterion to see what it traces back to. The example is generic.",
       "intent": [
-        { "id": "I1", "text": "The beneficiary spends less time on a recurring task." },
-        { "id": "I2", "text": "The beneficiary can trust the result without redoing it." }
+        {
+          "id": "I1",
+          "text": "The beneficiary spends less time on a recurring task."
+        },
+        {
+          "id": "I2",
+          "text": "The beneficiary can trust the result without redoing it."
+        }
       ],
       "items": [
-        { "id": "C1", "text": "The task is completed in under N minutes.", "tracesTo": "I1" },
-        { "id": "C2", "text": "Every answer shows its source.", "tracesTo": "I2" },
-        { "id": "C3", "text": "Human reviewers agree with the result in at least X% of a sample.", "tracesTo": "I2" },
-        { "id": "C4", "text": "Built on the newest model.", "tracesTo": null, "note": "Traces to no part of the intent. It is a technology choice written as a criterion: the shape criteria drift takes." }
+        {
+          "id": "C1",
+          "text": "The task is completed in under N minutes.",
+          "tracesTo": "I1"
+        },
+        {
+          "id": "C2",
+          "text": "Every answer shows its source.",
+          "tracesTo": "I2"
+        },
+        {
+          "id": "C3",
+          "text": "Human reviewers agree with the result in at least X% of a sample.",
+          "tracesTo": "I2"
+        },
+        {
+          "id": "C4",
+          "text": "Built on the newest model.",
+          "tracesTo": null,
+          "note": "Traces to no part of the intent. It is a technology choice written as a criterion: the shape criteria drift takes."
+        }
       ]
     },
     "validation": {
