@@ -45,7 +45,7 @@ function parse(text, repo) {
   const base = `https://github.com/${repo}/blob/HEAD/`;
   const env = {};
   const html = md
-    .render(body.replace(/^# .*\n/m, ""), env)
+    .render(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), env)
     .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
   return { ...data, html };
 }
@@ -96,7 +96,21 @@ async function evaluate(entry, declared) {
     executed: ledger.filter((l) => l.outcome === "execute").length,
     paged: ledger.filter((l) => l.outcome === "page").length,
   };
-  return { ...result, stage, computed: true, highlights, counts };
+  // One row per criterion for the verdict strip: pass, fail or not measured
+  // (null), with the measured value as eval.json reports it.
+  const criteria = Object.entries(result.criteria ?? {}).map(([id, c]) => {
+    const subs = Object.entries(c).filter(([, v]) => v && typeof v === "object" && "pass" in v);
+    const pass = "pass" in c ? c.pass : subs.length ? subs.every(([, v]) => v.pass) : null;
+    const entries = Array.isArray(c.entries) ? c.entries : null;
+    const value = c.value ?? (entries ? `${entries.filter((x) => x.ok).length}/${entries.length} entries meet: ${c.threshold}` : null) ?? (subs.length ? subs.map(([k, v]) => `${k} ${v.value}`).join("; ") : c.threshold);
+    return { id, pass, value, threshold: c.threshold };
+  });
+  const verdicts = {
+    pass: criteria.filter((c) => c.pass === true).length,
+    fail: criteria.filter((c) => c.pass === false).length,
+    unmeasured: criteria.filter((c) => c.pass == null).length,
+  };
+  return { ...result, stage, computed: true, highlights, counts, criteria, verdicts };
 }
 
 export default async function () {
