@@ -6,11 +6,12 @@ Standing instructions for every session in this repo. The repo is public, so thi
 
 - [`SITE_CHARTER.md`](SITE_CHARTER.md): the decisions, principles and rules. Read it before any substantive change.
 - [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md): the structure of every case study and of every case repo's README.
-- [`BACKLOG.md`](BACKLOG.md): ideas, their thread, stage and publish check.
+
+The idea backlog is kept privately, outside this repo. Do not create one here.
 
 If a prompt or a file conflicts with the charter, the charter wins. Raise the conflict with the owner instead of resolving it yourself.
 
-## Publish rule (check it for every case, page, post and backlog entry)
+## Publish rule (check it for every case, page and post, from the moment it enters this repo)
 
 1. Built only from public material and the owner's general experience.
 2. Nothing seen only inside an employer: no code, client data, internal metrics or unreleased decisions.

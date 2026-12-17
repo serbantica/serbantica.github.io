@@ -55,13 +55,17 @@ These ideas shape the rules above. Each is cited with a short attribution.
 
 Every case uses the same vocabulary for things going wrong.
 
-Three kinds of drift:
+Three kinds of drift, and the level at which each is usually fixed:
 
-- **Criteria drift**: the criteria no longer trace back to the intent.
-- **Goodhart drift**: the metrics pass and the intent fails.
-- **Intent drift**: the world has changed and the intent no longer fits it. This is legitimate only as an explicit, recorded decision by the intent owner.
+| Drift | What it means | Usually fixed at |
+|---|---|---|
+| Criteria drift | The criteria no longer trace back to the intent. | criteria |
+| Goodhart drift | The metrics pass and the intent fails. | implementation or criteria |
+| Intent drift | The world has changed and the intent no longer fits it. This is legitimate only as an explicit, recorded decision by the intent owner. | intent, by its owner |
 
-Fix at the right level: **implementation**, **criteria** or **intent**. Typically, Goodhart drift is fixed in the implementation or the criteria, criteria drift in the criteria, and intent drift only in the intent, by its owner. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
+Fix at the right level: **implementation**, **criteria** or **intent**. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
+
+The home page's method explainer reads §4 and this table at build time, and the build fails if it cannot. Keep their shape when editing them.
 
 ## 7. Central threads
 
@@ -92,13 +96,13 @@ Rules:
 
 ## 9. Case studies
 
-Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately.
+Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md), which uses the author's P-C-F-R-O structure: **Problem** (benefit and beneficiary), **Criteria**, **Flow** (flow and architecture), **Result**, and **Only if asked** (technical detail, which lives in the repo). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
 
 **Idea filter.** An idea qualifies as a case if it has:
 1. a clear benefit for a specific beneficiary, and
 2. criteria that can be verified in use, not only in development.
 
-It must also pass the publish rule (§10). Ideas are tracked in [`BACKLOG.md`](BACKLOG.md).
+Ideas at an early stage are kept in a private backlog, outside this repo. An idea enters this repo only as a case, and from that moment the publish rule (§10) applies to it.
 
 ## 10. Publish rule
 
@@ -110,7 +114,7 @@ Every case, page and post is checked against this rule before it is published:
 
 Because point 3 rests on a private list, the publish check cannot be computed in this public repo. "Publish check passed" is therefore an **attestation by the owner**, recorded with its date. It is the one fixed field that is declared rather than computed, and it says so openly.
 
-`BACKLOG.md` is public too, so the rule applies to every backlog entry, already at idea stage.
+The rule applies from the moment a case enters this repo. The idea backlog is kept privately, outside this repo.
 
 ## 11. Hosting and architecture
 
@@ -124,7 +128,7 @@ Because point 3 rests on a private list, the publish check cannot be computed in
 
 Phases are a sequence, not dates. Each starts when the previous one is done.
 
-- **Phase 0**: charter, case template, backlog, published skeleton.
+- **Phase 0**: charter, case template, backlog (kept privately), published skeleton.
 - **Phase 1**: home and positioning page, and the first case study.
 - **Phase 2**: further cases, and possibly a short "important AI news" brief, written by the owner from a separate digest that is not part of this repo.
 
@@ -141,4 +145,4 @@ This charter is the intent of the site, so it follows its own rule: it changes o
 
 ## 15. Licensing
 
-Written content (this charter, the case template, case texts and site pages) is licensed under [CC BY 4.0](LICENSE-CONTENT). Code (site source, build configuration and workflows) is licensed under the [MIT License](LICENSE).
+Written content (this charter, the case template, case texts and site pages) is licensed under [CC BY-NC 4.0](LICENSE-CONTENT). Code (site source, build configuration and workflows) is licensed under the [MIT License](LICENSE).
