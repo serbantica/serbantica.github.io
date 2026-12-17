@@ -21,4 +21,6 @@ CASE_README_DIR=.. CASE_PREVIEW_UNATTESTED=1 npx eleventy --serve
 
 Neither variable is set in CI, so a preview never reaches the live site.
 
+For each case it builds, the site downloads the case repo, runs its tests and its evaluation (`npm test`, `npm run eval`), and reads `results/eval.json`. The stage on the page and the ledger come from that run, never from text typed into the page (charter §8). If the case's tests fail, the stage falls back to the owner-declared stage.
+
 Text is licensed under [CC BY-NC 4.0](LICENSE-CONTENT), code under the [MIT License](LICENSE).

@@ -5,6 +5,17 @@ description: AI prototypes presented as case studies, each linked to its own pub
 {%- set s = method.steps -%}
 <p>{{ method.intro }}</p>
 
+{%- if cases.length %}
+<section class="case-list" aria-labelledby="cases-title">
+  <h2 id="cases-title">Cases</h2>
+  <ul>
+    {%- for c in cases %}
+    <li><a href="/cases/{{ c.slug }}/">{{ c.title }}</a> <span class="stage stage-{{ c.evaluation.stage }}">{{ c.evaluation.stage }}</span> <span class="case-summary">{{ c.summary }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
 <section class="explainer" aria-label="The method">
   <div class="explainer-tabs" role="tablist" aria-label="Steps of the method" hidden>
     {%- for key in ["benefit", "criteria", "validation", "drift"] %}
