@@ -1,0 +1,17 @@
+{
+  "name": "serbantica-github-io",
+  "private": true,
+  "description": "Static site presenting AI prototypes as case studies.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8"
+  }
+}

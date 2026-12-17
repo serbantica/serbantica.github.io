@@ -1,0 +1,144 @@
+# Site Charter
+
+This charter is the constitution of the site. It records the decisions every case study, page and session works from. When a prompt, a file or a habit conflicts with this charter, the charter wins until it is changed in the way described at the end.
+
+## 1. Purpose and scope
+
+The site presents AI prototypes as case studies. Each case links to its own public GitHub repository. Everything is built on the owner's personal accounts, in cloud sessions, and written in English.
+
+In scope:
+- case studies of prototypes, each following [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md);
+- a home page that explains what the site is and how its cases are built.
+
+Out of scope for now:
+- news commentary (phase 1 has none; see §12);
+- runnable demos hosted outside GitHub Pages (later, see §11).
+
+## 2. Central concept: benefit for a beneficiary
+
+Every project is defined by its **intended benefit for a specific beneficiary**. The benefit is stated at the start and kept for the project's whole life. Technology, architecture and metrics serve the benefit. They are chosen after it and may be replaced. The benefit stays.
+
+## 3. Working hypothesis: intent is discovered together
+
+The first request is a first approximation of intent, not the intent itself. People often know what they would like to have (a site, an agent, a dashboard) before the benefit they need, and what will keep them well served over time, has been put into words. That is a normal starting point, not a shortcoming. So intent is clarified together with the beneficiary, not only received.
+
+The consequences, which apply to every case:
+
+1. **Intent is written down in its own words**, kept separate from the criteria.
+2. **Intent changes only by an explicit, recorded decision**, never by drift.
+3. **Criteria are always proxies for intent.** They can be met while the intent is missed.
+4. **Every validator is itself a proxy.** The question of who validates the validator does not close with another metric. It closes with a decision owned by someone with a mandate.
+5. **Every case names who owns its intent**: the person with the mandate to change it.
+
+**Tone rule.** On the site and in this repo, this is never presented as "the client doesn't know what they want". It is presented as "intent is discovered together".
+
+## 4. Site-wide constant: two-level validation
+
+In every case, whatever its topic, the criteria derived from the benefit are validated at two levels:
+
+1. **In development.** CI checks the criteria and computes the maturity stage (§8).
+2. **In the use case itself.** The product shows its criteria, and checks them, where a user sees them.
+
+A case that passes in CI but never shows its criteria in use has done only half the work.
+
+## 5. Reference frame
+
+These ideas shape the rules above. Each is cited with a short attribution.
+
+- **Verification vs. validation** (Barry Boehm, *Software Engineering Economics*, 1981). Verification asks "Are we building the product right?" Validation asks "Are we building the right product?" Criteria verify. Only a confrontation with intent validates.
+- **Goodhart's law** (Charles Goodhart, 1975; the popular wording is Marilyn Strathern's, 1997). "When a measure becomes a target, it ceases to be a good measure." Consequence here: a deviation is never fixed by silently lowering a threshold.
+- **Commander's intent** (from *Auftragstaktik*, Prussian and later German mission-type command doctrine; "commander's intent" is the term later used in US doctrine). The order says what to do. The intent says why. When the plan breaks, people act on the intent, which is why it is written separately from the plan.
+- **Meta-evaluation** (established practice in LLM evaluation). Before an automated judge is trusted, measure how often it agrees with human judgment on a sample. A falling agreement rate means the criteria are drifting from intent, even when every score is green.
+- **"Quis custodiet ipsos custodes?"** (Juvenal, *Satires* VI). Who guards the guards? Every validator is a proxy. The chain ends in a decision with a mandate, not in another metric.
+
+## 6. Deviation model
+
+Every case uses the same vocabulary for things going wrong.
+
+Three kinds of drift:
+
+- **Criteria drift**: the criteria no longer trace back to the intent.
+- **Goodhart drift**: the metrics pass and the intent fails.
+- **Intent drift**: the world has changed and the intent no longer fits it. This is legitimate only as an explicit, recorded decision by the intent owner.
+
+Fix at the right level: **implementation**, **criteria** or **intent**. Typically, Goodhart drift is fixed in the implementation or the criteria, criteria drift in the criteria, and intent drift only in the intent, by its owner. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
+
+## 7. Central threads
+
+Each case declares exactly one central thread. Threads become tags or sections on the site.
+
+| Thread | Slug | What it covers |
+|---|---|---|
+| Benefit as invariant | `benefit-invariant` | Technology is replaceable. Cases on this thread include a **swap demo**: one part is replaced, and the metrics show whether the benefit held. |
+| Multi-agent flows | `multi-agent-flows` | Multi-agent AI flow automation with tools. |
+| HMAI (Human + AI workers) | `hmai` | How humans and AI agents share real work: where handoffs happen and which decisions stay human. |
+
+More threads may be added by amending this charter.
+
+## 8. Maturity stages
+
+Every case shows one stage, from this ordered list:
+
+1. **concept**: declared by the owner.
+2. **decision model (simulated)**: declared by the owner. A static, simulated version (JS plus precomputed data) shows how the decisions would work.
+3. **runnable**: computed by CI. The build and the tests pass.
+4. **evaluated**: computed by CI. The build and tests pass and the eval thresholds are met.
+
+Rules:
+
+- **Stage badges come from CI, never hand-written.** No page, README or commit states "runnable" or "evaluated" by hand.
+- **Computed stages can fall.** The stage shown is the highest stage whose conditions hold *now*. If the build, the tests or an eval threshold fails, the stage falls back to the next stage whose conditions still hold, and if none do, to the owner-declared stage.
+- The owner declares at most "decision model". Everything above it is computed.
+
+## 9. Case studies
+
+Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately.
+
+**Idea filter.** An idea qualifies as a case if it has:
+1. a clear benefit for a specific beneficiary, and
+2. criteria that can be verified in use, not only in development.
+
+It must also pass the publish rule (§10). Ideas are tracked in [`BACKLOG.md`](BACKLOG.md).
+
+## 10. Publish rule
+
+Every case, page and post is checked against this rule before it is published:
+
+1. It is built only from public material and the owner's general experience.
+2. It contains nothing seen only inside an employer: no code, client data, internal metrics or unreleased decisions.
+3. It stays clear of the owner's reserved topic. The owner keeps that list privately. It is never written into this repo, and no one asks the owner to write it here.
+
+Because point 3 rests on a private list, the publish check cannot be computed in this public repo. "Publish check passed" is therefore an **attestation by the owner**, recorded with its date. It is the one fixed field that is declared rather than computed, and it says so openly.
+
+`BACKLOG.md` is public too, so the rule applies to every backlog entry, already at idea stage.
+
+## 11. Hosting and architecture
+
+- A static site on GitHub Pages, built and deployed by GitHub Actions. Generator: Eleventy.
+- Simulated dashboards are static pages (JS plus precomputed data) with no server.
+- Case pages are generated at build time from each case repo's README.
+- Runnable demos come later and will be deployed to the owner's VPS through Actions. That is out of scope now.
+- No secrets or credentials in the repo.
+
+## 12. Phases
+
+Phases are a sequence, not dates. Each starts when the previous one is done.
+
+- **Phase 0**: charter, case template, backlog, published skeleton.
+- **Phase 1**: home and positioning page, and the first case study.
+- **Phase 2**: further cases, and possibly a short "important AI news" brief, written by the owner from a separate digest that is not part of this repo.
+
+## 13. Working rules
+
+- Changes go through pull requests. The owner reviews and merges. Nothing is pushed straight to `main`.
+- When a decision is ambiguous, ask the owner instead of inventing. This applies above all to public text about the owner.
+- Keep it simple. Owner time is limited and irregular.
+- The tagline is not decided yet. A placeholder is used until it is.
+
+## 14. Changing this charter
+
+This charter is the intent of the site, so it follows its own rule: it changes only by an explicit, recorded decision. A change is a pull request that the owner merges, with the reason stated in the pull request description.
+
+## 15. Licensing
+
+Written content (this charter, the case template, case texts and site pages) is licensed under [CC BY 4.0](LICENSE-CONTENT). Code (site source, build configuration and workflows) is licensed under the [MIT License](LICENSE).

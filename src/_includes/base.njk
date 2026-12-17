@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.tagline }}">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <p class="site-title"><a href="/">{{ site.title }}</a></p>
+    <p class="tagline">{{ site.tagline }}</p>
+  </header>
+  <main>
+    {{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    <p>Text under <a href="{{ site.repoUrl }}/blob/main/LICENSE-CONTENT">CC BY 4.0</a>, code under <a href="{{ site.repoUrl }}/blob/main/LICENSE">MIT</a>. <a href="{{ site.repoUrl }}">Source</a>.</p>
+  </footer>
+</body>
+</html>
