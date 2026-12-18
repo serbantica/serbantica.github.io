@@ -1,0 +1,14 @@
+{
+  "_note": "English labels for identifiers that case repos report in their own language. Unknown codes fall back to the code with underscores as spaces.",
+  "complet": "complete",
+  "incomplet": "incomplete",
+  "blocaj_sursa_waf": "blocked by the site's firewall",
+  "url_mort": "page not found",
+  "url_mort_3x": "page not found three times",
+  "url_mutat": "page moved",
+  "nereincercat_lista_neagra": "not retried: on the do-not-retry list",
+  "fara_sursa_de_pret": "no price published",
+  "fara_oferta": "no offer",
+  "pret_net_estimat": "estimated net price",
+  "cost_total_5_ani": "5-year total cost of ownership"
+}

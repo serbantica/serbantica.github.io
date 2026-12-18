@@ -123,7 +123,9 @@ async function evaluate(entry, declared) {
     const pass = "pass" in c ? c.pass : subs.length ? subs.every(([, v]) => v.pass) : null;
     const entries = Array.isArray(c.entries) ? c.entries : null;
     const value = c.value ?? (entries ? `${entries.filter((x) => x.ok).length}/${entries.length} entries meet: ${c.threshold}` : null) ?? (subs.length ? subs.map(([k, v]) => `${k} ${v.value}`).join("; ") : c.threshold);
-    return { id, pass, value, threshold: c.threshold };
+    // Python booleans in a case's report read as yes/no on the page.
+    const shown = typeof value === "string" ? value.replace(/\bTrue\b/g, "yes").replace(/\bFalse\b/g, "no") : value;
+    return { id, pass, value: shown, threshold: c.threshold };
   });
   const verdicts = {
     pass: criteria.filter((c) => c.pass === true).length,

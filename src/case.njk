@@ -52,7 +52,7 @@ eleventyComputed:
       <thead><tr><th>Scan</th><th>Prices</th><th>Sources failed</th><th>No offer</th><th>Quarantined</th><th>Coverage</th></tr></thead>
       <tbody>
       {%- for s in e.series %}
-        <tr><td>{{ s.date }}</td><td>{{ s.prices }}</td><td>{{ s.sources_failed }}</td><td>{{ s.no_offer }}</td><td>{{ s.quarantine }}</td><td>{% if s.under_contract %}{{ s.status }}{% else %}before the scan contract, not judged{% endif %}</td></tr>
+        <tr><td>{{ s.date }}</td><td>{{ s.prices }}</td><td>{{ s.sources_failed }}</td><td>{{ s.no_offer }}</td><td>{{ s.quarantine }}</td><td>{% if s.under_contract %}{{ s.status | label }}{% else %}before the scan contract, not judged{% endif %}</td></tr>
       {%- endfor %}
       </tbody>
     </table>
@@ -60,14 +60,14 @@ eleventyComputed:
     <h3>Sources that failed in the latest scan</h3>
     <ul>
       {%- for f in e.latest_sources_failed %}
-      <li><code>{{ f.cause }}</code>: {{ f.sources }} source{% if f.sources != 1 %}s{% endif %}{% if f.models_affected %}, {{ f.models_affected }} model{% if f.models_affected != 1 %}s{% endif %} kept as "source failed", not as gone{% endif %}</li>
+      <li>{{ f.cause | label | capitalize }}: {{ f.sources }} source{% if f.sources != 1 %}s{% endif %}{% if f.models_affected %}, {{ f.models_affected }} model{% if f.models_affected != 1 %}s{% endif %} kept as "source failed", not as gone{% endif %}</li>
       {%- endfor %}
     </ul>
     {%- endif %}
     {%- set c5 = e.criteria_raw.C5 if e.criteria_raw else null %}
     {%- if c5 and c5.attrition_baseline %}
     <h3>What the constraints cost</h3>
-    <p>{{ c5.attrition_baseline.univers_total }} cars in the catalogue; {{ c5.attrition_baseline.exclus_din_catalog }} excluded by the buyer; {{ c5.attrition_baseline.prag_dotari_atins }} meet the equipment floor; {{ c5.attrition_baseline.din_care_in_buget_incl_rabla }} of them within budget. Pareto front on {% for o in c5.pareto.obiective %}{{ o.camp }}{% if not loop.last %} × {% endif %}{% endfor %}: {{ c5.pareto.front.length }} car{% if c5.pareto.front.length != 1 %}s{% endif %} not dominated; {{ c5.pareto.fara_date.length }} not comparable because a value is missing.</p>
+    <p>{{ c5.attrition_baseline.univers_total }} cars in the catalogue; {{ c5.attrition_baseline.exclus_din_catalog }} excluded by the buyer; {{ c5.attrition_baseline.prag_dotari_atins }} meet the equipment floor; {{ c5.attrition_baseline.din_care_in_buget_incl_rabla }} of them within budget. Pareto front on {% for o in c5.pareto.obiective %}{{ o.camp | label }}{% if not loop.last %} × {% endif %}{% endfor %}: {{ c5.pareto.front.length }} car{% if c5.pareto.front.length != 1 %}s{% endif %} not dominated; {{ c5.pareto.fara_date.length }} not comparable because a value is missing.</p>
     {%- endif %}
   </section>
   {%- endif %}
