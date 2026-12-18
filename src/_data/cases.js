@@ -143,7 +143,9 @@ async function evaluate(entry, declared) {
     const value = c.value ?? (entries ? `${entries.filter((x) => x.ok).length}/${entries.length} entries meet: ${c.threshold}` : null) ?? (subs.length ? subs.map(([k, v]) => `${k} ${v.value}`).join("; ") : c.threshold);
     // Python booleans in a case's report read as yes/no on the page.
     const shown = typeof value === "string" ? value.replace(/\bTrue\b/g, "yes").replace(/\bFalse\b/g, "no") : value;
-    return { id, pass, value: shown, threshold: c.threshold };
+    // A value measured on a simulated stand-in says so on the page.
+    const marked = c.simulated === true && typeof shown === "string" ? `${shown} (simulated reviewer, not counted)` : shown;
+    return { id, pass, value: marked, threshold: c.threshold };
   });
   const verdicts = {
     pass: criteria.filter((c) => c.pass === true).length,
