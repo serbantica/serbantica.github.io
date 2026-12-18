@@ -14,8 +14,7 @@ If a prompt or a file conflicts with the charter, the charter wins. Raise the co
 ## Publish rule (check it for every case, page and post, from the moment it enters this repo)
 
 1. Built only from public material and the owner's general experience.
-2. Nothing seen only inside an employer: no code, client data, internal metrics or unreleased decisions.
-3. Clear of the owner's reserved topic. The owner keeps that list privately. Never ask for it, and never write it here or anywhere in this repo. If you are unsure whether something touches it, stop and ask.
+2. Nothing seen only inside an employer: no code, client data, internal metrics or unreleased decisions. If you are unsure whether something was, stop and ask.
 
 ## Workflow
 

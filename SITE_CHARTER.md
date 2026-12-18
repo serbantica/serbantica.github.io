@@ -119,9 +119,8 @@ Every case, page and post is checked against this rule before it is published:
 
 1. It is built only from public material and the owner's general experience.
 2. It contains nothing seen only inside an employer: no code, client data, internal metrics or unreleased decisions.
-3. It stays clear of the owner's reserved topic. The owner keeps that list privately. It is never written into this repo, and no one asks the owner to write it here.
 
-Because point 3 rests on a private list, the publish check cannot be computed in this public repo. "Publish check passed" is therefore an **attestation by the owner**, recorded with its date. It is the one fixed field that is declared rather than computed, and it says so openly.
+Because point 2 depends on what the owner saw where, the publish check cannot be computed in this public repo. "Publish check passed" is therefore an **attestation by the owner**, recorded with its date. It is the one fixed field that is declared rather than computed, and it says so openly.
 
 The rule applies from the moment a case enters this repo. The idea backlog is kept privately, outside this repo.
 
