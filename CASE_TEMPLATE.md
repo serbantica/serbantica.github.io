@@ -39,6 +39,7 @@ sector: ""                 # The sector the case is set in. No two consecutive c
 declared_stage: concept    # Owner-declared only: concept | decision-model
 repo: ""                   # https://github.com/<owner>/<case-repo>
 live_url: ""               # Optional: where the product shows its criteria in use (charter §4), e.g. a static dashboard
+                           # The live page must link back, at its top, to its case page (https://serbantica.github.io/cases/<repo-name>/) and to the home page
 intent_owner: ""           # Who holds the mandate to change the intent
 publish_check:
   passed: false            # Owner attestation against the publish rule (charter §10)

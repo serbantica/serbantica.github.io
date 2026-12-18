@@ -51,11 +51,20 @@ function stripAuthorOnly(body) {
     .replace(/^- \*\*Title test:\*\*.*\n/m, "");
 }
 
+// Shows the attestation date as YYYY-MM-DD whatever form the owner typed
+// (2026/12/18, 2026-12-18, or a YAML date). The README field is not changed.
+function isoDate(v) {
+  if (v instanceof Date) return v.toISOString().slice(0, 10);
+  const m = String(v).trim().match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/);
+  return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : String(v);
+}
+
 function parse(text, repo) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${repo}: README has no front matter`);
   const data = yaml.load(m[1]);
   const body = m[2];
+  if (data.publish_check?.date) data.publish_check.date = isoDate(data.publish_check.date);
   if (!THREADS.includes(data.thread)) throw new Error(`${repo}: unknown thread "${data.thread}"`);
   if (data.live_url && !/^https:\/\//.test(data.live_url)) throw new Error(`${repo}: live_url must be an https URL`);
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
