@@ -16,7 +16,7 @@ Out of scope for now:
 
 ## 2. Central concept: benefit for a beneficiary
 
-Every project is defined by its **intended benefit for a specific beneficiary**. The benefit is stated at the start and kept for the project's whole life. Technology, architecture and metrics serve the benefit. They are chosen after it and may be replaced. The benefit stays.
+Every project is defined by its **intended benefit for a specific beneficiary**. The benefit is stated at the start and changes only by an explicit, recorded decision of its owner (§3). Technology, architecture and metrics serve the benefit and may be replaced freely.
 
 ## 3. Working hypothesis: intent is discovered together
 
@@ -26,7 +26,7 @@ The consequences, which apply to every case:
 
 1. **Intent is written down in its own words**, kept separate from the criteria.
 2. **Intent changes only by an explicit, recorded decision**, never by drift.
-3. **Criteria are always proxies for intent.** They can be met while the intent is missed.
+3. **Criteria are always proxies for intent.** They can be met while the intent is missed. They are not derived from the benefit: the owner chooses each metric and threshold and has to defend it. Some protect the benefit directly, others guard against a risk to it, and each names what it protects.
 4. **Every validator is itself a proxy.** The question of who validates the validator does not close with another metric. It closes with a decision owned by someone with a mandate.
 5. **Every case names who owns its intent**: the person with the mandate to change it.
 
@@ -34,7 +34,7 @@ The consequences, which apply to every case:
 
 ## 4. Site-wide constant: two-level validation
 
-In every case, whatever its topic, the criteria derived from the benefit are validated at two levels:
+In every case, whatever its topic, the criteria that make the benefit measurable are validated at two levels:
 
 1. **In development.** CI checks the criteria and computes the maturity stage (§8).
 2. **In the use case itself.** The product shows its criteria, and checks them, where a user sees them.
@@ -97,6 +97,15 @@ Rules:
 ## 9. Case studies
 
 Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md), which uses the author's P-C-F-R-O structure: **Problem** (benefit and beneficiary), **Criteria**, **Flow** (flow and architecture), **Result**, and **Only if asked** (technical detail, which lives in the repo). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
+
+**Editorial check.** Before a case or page is published, and in every review of the live site, its text is read against this list:
+
+1. Every claim matches the computed stage and the case's stated limits; a simulation says it is simulated.
+2. No "never", "every", "always" or "sees" is stronger than the evidence behind it.
+3. Terms follow this charter: the benefit is what the beneficiary gains; the intent is the benefit written down, with its owner and long-term signal; criteria trace to the intent or to a risk to it.
+4. No repository identifiers on the page: no code tokens, no field names, no text in another language.
+5. Read aloud, the text has no repeated openings or filler.
+6. Words the case's owner has ruled out for that case do not appear.
 
 **Idea filter.** An idea qualifies as a case if it has:
 1. a clear benefit for a specific beneficiary, and
