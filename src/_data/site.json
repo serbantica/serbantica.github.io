@@ -7,7 +7,7 @@
   "repoUrl": "https://github.com/serbantica/serbantica.github.io",
   "about": {
     "greeting": "Hi, I'm Serban.",
-    "text": "I'm an AI engineer and consultant: generative AI, multi-agent systems, cloud-native architecture. What I actually build is the harness other people's AI work hangs on: instrumentation, evaluation, orchestration. Here I show it on prototypes, each with its criteria measured and its gaps left visible.",
+    "text": "As an AI engineer and consultant, I work on generative AI, multi-agent systems and cloud-native architecture. Most of what I build is the layer other people's AI work depends on: instrumentation, evaluation, orchestration. The cases below show it on small prototypes, each with its criteria measured and its gaps left visible.",
     "links": [
       {
         "label": "GitHub",
