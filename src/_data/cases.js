@@ -42,6 +42,15 @@ function stripSummary(body, summary) {
   return first && first[1].trim() === summary.trim() ? body.slice(first[0].length) : body;
 }
 
+// Lines meant for the author, not the reader: the title, guidance comments and
+// Discovery's title test (a check on the title, not part of the case).
+function stripAuthorOnly(body) {
+  return body
+    .replace(/^# .*\n/m, "")
+    .replace(/<!--[\s\S]*?-->\n?/g, "")
+    .replace(/^- \*\*Title test:\*\*.*\n/m, "");
+}
+
 function parse(text, repo) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${repo}: README has no front matter`);
@@ -54,7 +63,7 @@ function parse(text, repo) {
   const base = `https://github.com/${repo}/blob/HEAD/`;
   const env = {};
   const html = md
-    .render(stripSummary(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), data.summary), env)
+    .render(stripSummary(stripAuthorOnly(body), data.summary), env)
     .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
   return { ...data, html };
 }

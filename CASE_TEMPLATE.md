@@ -2,7 +2,7 @@
 
 Every case study follows the author's **P-C-F-R-O** structure:
 
-- **P — Problem**: the benefit and the beneficiary, and the intent behind them.
+- **P — Problem**: the benefit and the beneficiary, and the intent behind them. It opens with **Discovery**: what the whole product offers a client, before anything about our validation feature.
 - **C — Criteria**: measurable thresholds that make the benefit checkable. The owner chooses and defends each one; some protect the benefit, others guard against a risk to it.
 - **F — Flow**: the flow and architecture, with replaceable parts visibly marked.
 - **R — Result**: what was measured, always including validation of the criteria in use.
@@ -14,6 +14,7 @@ The README shows the **current state** of the case. Its **history** lives in log
 
 Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short:
 
+- Discovery comes first. Its product questions are answered before its validation questions, and the criteria (C) are not negotiated until Discovery has no OPEN field.
 - The benefit and the intent come first and change only by an explicit, recorded decision of their owner (charter §2–3).
 - Each criterion traces to the intent, or to a risk to it, and names which (§3, §6).
 - Criteria are validated in development (CI) **and** in use, where a user sees them (§4).
@@ -23,7 +24,7 @@ Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short
 How to use it:
 
 1. Copy the README block below into the case repo's `README.md`.
-2. Fill the front matter and every section. Delete the guidance comments (`<!-- ... -->`).
+2. Fill Discovery first, one question at a time, then the front matter and every other section. A field not yet settled says `OPEN`; it is asked, never guessed. Delete the guidance comments (`<!-- ... -->`).
 3. Keep the section headings exactly as written: the site generator relies on them.
 4. Create the three log files in the case repo's `docs/` folder, from the skeletons under [Log files](#log-files).
 
@@ -52,6 +53,25 @@ publish_check:
 > <One-sentence summary, same as in the front matter.>
 
 ## P — Problem: benefit and beneficiary
+
+### Discovery
+
+<!-- Settled with the owner before anything else, one question at a time.
+     First the product layer: what the whole prototype offers a potential client.
+     Only then the validation layer: where our validation feature belongs.
+     A field not yet settled says OPEN. Criteria (C) are not negotiated while any field is OPEN. -->
+
+**The product**
+
+- **Who uses it, and in what situation:** <the person and the moment they reach for it>
+- **What they do today without it, and what hurts:** <the current workaround and its cost>
+- **Who decides to adopt it, or pays:** <often not the beneficiary, e.g. an institution rather than the person cared for>
+- **What would make them abandon it after a month:** <the failure that ends adoption, not the one that makes news>
+
+**Where validation belongs**
+
+- **Where the product could look fine while working against the beneficiary:** <the silent failure. The validation feature sits here.>
+- **Title test:** <does the title name the product's benefit, or only the feature's? Answer yes or no, and why. Kept in the README, left off the site page.>
 
 **Beneficiary:** <who, specifically. A role or a person-type, not "users".>
 
