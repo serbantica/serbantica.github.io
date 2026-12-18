@@ -34,6 +34,14 @@ async function readReadme({ repo, ref }) {
   return res.text();
 }
 
+// The page already shows the summary as its lead; drop the README's own copy
+// (a first paragraph or quote identical to it) so it is not shown twice.
+function stripSummary(body, summary) {
+  if (!summary) return body;
+  const first = body.match(/^\s*(?:> ?)?(.+)\n/);
+  return first && first[1].trim() === summary.trim() ? body.slice(first[0].length) : body;
+}
+
 function parse(text, repo) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${repo}: README has no front matter`);
@@ -46,7 +54,7 @@ function parse(text, repo) {
   const base = `https://github.com/${repo}/blob/HEAD/`;
   const env = {};
   const html = md
-    .render(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), env)
+    .render(stripSummary(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), data.summary), env)
     .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
   return { ...data, html };
 }
