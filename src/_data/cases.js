@@ -67,6 +67,14 @@ async function checkout({ repo, ref }) {
 async function evaluate(entry, declared) {
   const cwd = await checkout(entry);
   const run = (script) => execFileSync("npm", ["run", "-s", script], { cwd, stdio: "pipe", encoding: "utf8" });
+  // A Python case declares its dependencies in requirements.txt (npm scripts stay the contract).
+  if (existsSync(join(cwd, "requirements.txt"))) {
+    try {
+      execFileSync("python3", ["-m", "pip", "install", "-q", "-r", "requirements.txt"], { cwd, stdio: "pipe" });
+    } catch {
+      console.log(`[cases] ${entry.repo}: requirements could not be installed`);
+    }
+  }
   try {
     run("test");
   } catch {
@@ -110,7 +118,7 @@ async function evaluate(entry, declared) {
     fail: criteria.filter((c) => c.pass === false).length,
     unmeasured: criteria.filter((c) => c.pass == null).length,
   };
-  return { ...result, stage, computed: true, highlights, counts, criteria, verdicts };
+  return { ...result, stage, computed: true, highlights, counts, criteria, criteria_raw: result.criteria, verdicts };
 }
 
 export default async function () {

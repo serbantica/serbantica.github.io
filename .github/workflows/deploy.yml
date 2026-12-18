@@ -25,6 +25,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # Case repos may be written in Python; their tests run during the build.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
