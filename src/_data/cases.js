@@ -40,6 +40,7 @@ function parse(text, repo) {
   const data = yaml.load(m[1]);
   const body = m[2];
   if (!THREADS.includes(data.thread)) throw new Error(`${repo}: unknown thread "${data.thread}"`);
+  if (data.live_url && !/^https:\/\//.test(data.live_url)) throw new Error(`${repo}: live_url must be an https URL`);
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
   // Relative links point into the case repo.
   const base = `https://github.com/${repo}/blob/HEAD/`;

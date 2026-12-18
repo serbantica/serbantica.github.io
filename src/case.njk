@@ -17,6 +17,9 @@ eleventyComputed:
   <p class="lead">{{ c.summary }}</p>
   <p class="stage-line"><span class="stage stage-{{ e.stage }}">{{ e.stage }}</span>
     {% if e.computed %}computed by this site's build, which ran the case's tests and evaluation{% else %}declared by the owner; the case's tests do not pass now{% endif %}</p>
+  {%- if c.live_url %}
+  <p class="live-line"><a href="{{ c.live_url }}">See it in use →</a> <span class="muted">the live product, where its criteria are shown to the user</span></p>
+  {%- endif %}
 
   {%- if e.criteria and e.criteria.length %}
   <section aria-labelledby="verdicts-title">
