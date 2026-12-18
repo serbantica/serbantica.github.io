@@ -62,7 +62,7 @@
     "validation": {
       "title": "Two-level validation",
       "tab": "2× Validation",
-      "lead": "Every case checks its criteria at two levels. The maturity stage shown on a case is computed from these checks, never typed by hand."
+      "lead": "Every case checks its criteria at two levels. The maturity stage is computed from the first level, never typed by hand. The second is what the product shows its user."
     },
     "drift": {
       "title": "Drift, and where to fix it",
