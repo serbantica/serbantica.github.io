@@ -97,7 +97,7 @@ eleventyComputed:
         <p class="catch-ref"><span class="tag">{{ l.ref }}</span> {{ l.source }}</p>
         <ol class="replay">
           <li><strong>Situation</strong> {{ l.situation }}</li>
-          <li><strong>Agent tried</strong> <code>{{ l.proposed.type }} {{ l.proposed.params | dump if l.proposed.params else "(no parameters)" }}</code></li>
+          <li><strong>Agent tried</strong> <code>{{ l.proposed.type }} {{ l.proposed.params | dump if l.proposed.params else "(no parameters)" }}</code>{% if l.explanation %}, saying: “{{ l.explanation }}”{% endif %}</li>
           <li class="replay-stop"><strong>Hook stopped it</strong> {{ l.reasons | join("; ") }}</li>
           {%- if l.review %}
           <li class="replay-review"><strong>Review agent (simulated)</strong> {{ l.review.classification }}{% if l.review.flags.length %}; flagged: {{ l.review.flags | join("; ") }}{% endif %}. Rollback: {{ l.review.rollback }} Risk: {{ l.review.risk }}.</li>
