@@ -26,7 +26,7 @@ The consequences, which apply to every case:
 
 1. **Intent is written down in its own words**, kept separate from the criteria.
 2. **Intent changes only by an explicit, recorded decision**, never by drift.
-3. **Criteria are always proxies for intent.** They can be met while the intent is missed. They are not derived from the benefit: the owner chooses each metric and threshold and has to defend it. Some protect the benefit directly, others guard against a risk to it, and each names what it protects.
+3. **Criteria are always proxies for intent.** They can be met while the intent is missed. They are informed by the benefit, not mechanically derived from it: the owner chooses each metric and threshold and has to defend it. Some protect the benefit directly, others guard against a risk to it, and each names what it protects.
 4. **Every validator is itself a proxy.** The question of who validates the validator does not close with another metric. It closes with a decision owned by someone with a mandate.
 5. **Every case names who owns its intent**: the person with the mandate to change it.
 
