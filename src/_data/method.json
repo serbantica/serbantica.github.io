@@ -3,6 +3,7 @@
   "steps": {
     "benefit": {
       "title": "Benefit and beneficiary",
+      "tab": "Benefit",
       "lead": "Every project starts from the benefit it should bring to a specific beneficiary. The benefit is stated at the start and kept for the project's whole life. The technology around it can change.",
       "path": [
         {
@@ -21,6 +22,7 @@
     },
     "criteria": {
       "title": "Criteria",
+      "tab": "Criteria",
       "lead": "From the benefit come criteria: measurable thresholds, set before any technology is chosen. Each criterion traces back to the intent. Criteria are proxies: they can all be met while the intent is missed, so they never replace it.",
       "hint": "Select a criterion to see what it traces back to. The example is generic.",
       "intent": [
@@ -59,10 +61,12 @@
     },
     "validation": {
       "title": "Two-level validation",
+      "tab": "2× Validation",
       "lead": "Every case checks its criteria at two levels. The maturity stage shown on a case is computed from these checks, never typed by hand."
     },
     "drift": {
       "title": "Drift, and where to fix it",
+      "tab": "Drift & Fix",
       "lead": "When results and intent part ways, the question is not only what went wrong but at which level to fix it. A threshold is never lowered silently.",
       "hint": "Select a kind of drift to see the level at which it is usually fixed."
     }
