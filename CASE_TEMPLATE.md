@@ -3,7 +3,7 @@
 Every case study follows the author's **P-C-F-R-O** structure:
 
 - **P — Problem**: the benefit and the beneficiary, and the intent behind them.
-- **C — Criteria**: measurable thresholds derived from the benefit, defined before any technology choice.
+- **C — Criteria**: measurable thresholds that make the benefit checkable. The owner chooses and defends each one; some protect the benefit, others guard against a risk to it.
 - **F — Flow**: the flow and architecture, with replaceable parts visibly marked.
 - **R — Result**: what was measured, always including validation of the criteria in use.
 - **O — Only if asked**: technical detail. It lives in the repo, and the page only points to it.
@@ -14,8 +14,8 @@ The README shows the **current state** of the case. Its **history** lives in log
 
 Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short:
 
-- The benefit and the intent come first and are kept for the project's whole life (charter §2–3).
-- Criteria are defined **before** technology choices, and each one traces back to the intent (§3, §6).
+- The benefit and the intent come first and change only by an explicit, recorded decision of their owner (charter §2–3).
+- Each criterion traces to the intent, or to a risk to it, and names which (§3, §6).
 - Criteria are validated in development (CI) **and** in use, where a user sees them (§4).
 - Stage badges come from CI. Do not type a stage above "decision-model" anywhere (§8).
 - "Publish check passed" is an attestation by the owner, with a date (§10).
@@ -72,8 +72,8 @@ publish_check:
 
 ## C — Criteria
 
-<!-- Defined before any technology choice. Each criterion is a measurable threshold
-     and traces to an element of the intent. A criterion that traces to nothing is criteria drift. -->
+<!-- Each criterion is a measurable threshold you choose and can defend. It traces to an element
+     of the intent, or to a risk to it (say which). A criterion that traces to nothing is criteria drift. -->
 
 | ID | Criterion | Traces to (intent) | Threshold | Checked in development (CI) | Checked in use (where the user sees it) |
 |---|---|---|---|---|---|

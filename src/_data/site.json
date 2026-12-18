@@ -2,16 +2,25 @@
   "title": "Serban Tica + AI",
   "name": "Serban Tica",
   "headline": "With AI, the sky is the limit. Somebody still has to check the altimeter.",
-  "tagline": "AI systems, checked against what they were meant to do. Every stage on this site is computed by CI, never typed by hand.",
+  "tagline": "AI systems, checked against what they were meant to do.",
   "lang": "en",
   "repoUrl": "https://github.com/serbantica/serbantica.github.io",
   "about": {
     "greeting": "Hi, I'm Serban.",
-    "text": "I'm an AI engineer and consultant: generative AI, multi-agent systems, cloud-native architecture. What I actually build is the harness other people's AI work hangs on: instrumentation, evaluation, orchestration. Here I show it on prototypes, each checked against the benefit it was meant to bring.",
+    "text": "As an AI engineer and consultant, I work on generative AI, multi-agent systems and cloud-native architecture. Most of what I build is the layer other people's AI work depends on: instrumentation, evaluation, orchestration. The cases below show it on small prototypes, each with its criteria measured and its gaps left visible.",
     "links": [
-      { "label": "GitHub", "url": "https://github.com/serbantica" },
-      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/serban-george-tica-74424438/" },
-      { "label": "Email", "url": "mailto:serbantica@gmail.com" }
+      {
+        "label": "GitHub",
+        "url": "https://github.com/serbantica"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/serban-george-tica-74424438/"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:serbantica@gmail.com"
+      }
     ]
   }
 }

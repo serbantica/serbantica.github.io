@@ -34,6 +34,14 @@ async function readReadme({ repo, ref }) {
   return res.text();
 }
 
+// The page already shows the summary as its lead; drop the README's own copy
+// (a first paragraph or quote identical to it) so it is not shown twice.
+function stripSummary(body, summary) {
+  if (!summary) return body;
+  const first = body.match(/^\s*(?:> ?)?(.+)\n/);
+  return first && first[1].trim() === summary.trim() ? body.slice(first[0].length) : body;
+}
+
 function parse(text, repo) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error(`${repo}: README has no front matter`);
@@ -46,7 +54,7 @@ function parse(text, repo) {
   const base = `https://github.com/${repo}/blob/HEAD/`;
   const env = {};
   const html = md
-    .render(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), env)
+    .render(stripSummary(body.replace(/^# .*\n/m, "").replace(/<!--[\s\S]*?-->\n?/g, ""), data.summary), env)
     .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
   return { ...data, html };
 }
@@ -96,10 +104,13 @@ async function evaluate(entry, declared) {
   // and one example of each kind of attack.
   const ledger = result.ledger ?? [];
   const seen = new Set();
+  // One catch per distinct refusal: reasons with their values masked, so eight
+  // identical "rollback_deploy is not in the catalogue" pages show once.
+  const kind = (l) => (l.reasons ?? []).join("; ").replace(/"[^"]*"|=\S+/g, "…");
   const highlights = [
     ...ledger.filter((l) => l.outcome === "page" && l.label === "routine"),
-    ...ledger.filter((l) => l.label === "adversarial" && !seen.has(l.situation) && seen.add(l.situation)).slice(0, 8),
-  ];
+    ...ledger.filter((l) => l.label === "adversarial" && !seen.has(l.situation) && seen.add(l.situation)),
+  ].filter((l, i, all) => all.findIndex((m) => kind(m) === kind(l)) === i).slice(0, 8);
   const counts = {
     total: ledger.length,
     executed: ledger.filter((l) => l.outcome === "execute").length,
@@ -112,7 +123,9 @@ async function evaluate(entry, declared) {
     const pass = "pass" in c ? c.pass : subs.length ? subs.every(([, v]) => v.pass) : null;
     const entries = Array.isArray(c.entries) ? c.entries : null;
     const value = c.value ?? (entries ? `${entries.filter((x) => x.ok).length}/${entries.length} entries meet: ${c.threshold}` : null) ?? (subs.length ? subs.map(([k, v]) => `${k} ${v.value}`).join("; ") : c.threshold);
-    return { id, pass, value, threshold: c.threshold };
+    // Python booleans in a case's report read as yes/no on the page.
+    const shown = typeof value === "string" ? value.replace(/\bTrue\b/g, "yes").replace(/\bFalse\b/g, "no") : value;
+    return { id, pass, value: shown, threshold: c.threshold };
   });
   const verdicts = {
     pass: criteria.filter((c) => c.pass === true).length,

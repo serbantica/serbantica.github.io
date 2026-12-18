@@ -1,10 +1,10 @@
 {
-  "intro": "Every case follows the same method: benefit first, criteria from the benefit, checks at two levels, and a named level at which each deviation is fixed.",
+  "intro": "Every case follows the same method: benefit first, criteria that make it measurable, checks at two levels, and a named level at which each deviation is fixed.",
   "steps": {
     "benefit": {
       "title": "Benefit and beneficiary",
       "tab": "Benefit",
-      "lead": "Every project starts from the benefit it should bring to a specific beneficiary. The benefit is stated at the start and kept for the project's whole life. The technology around it can change.",
+      "lead": "Every project starts from the benefit it should bring to a specific beneficiary. The benefit is stated at the start and changes only by an explicit, recorded decision of its owner. The technology around it can change freely.",
       "path": [
         {
           "title": "First request",
@@ -12,7 +12,7 @@
         },
         {
           "title": "Clarified together",
-          "text": "The benefit behind the request, and what will keep the beneficiary well served over time, is discovered together with them."
+          "text": "Together with the beneficiary, we work out the benefit behind the request and what will keep them well served over time."
         },
         {
           "title": "Intent, written down",
@@ -23,7 +23,7 @@
     "criteria": {
       "title": "Criteria",
       "tab": "Criteria",
-      "lead": "From the benefit come criteria: measurable thresholds, set before any technology is chosen. Each criterion traces back to the intent. Criteria are proxies: they can all be met while the intent is missed, so they never replace it.",
+      "lead": "The benefit is turned into criteria: measurable thresholds I choose and have to defend. Some protect the benefit directly, others guard against a risk to it. Each names what it protects. Criteria are proxies: they can all be met while the intent is missed, so they never replace it.",
       "hint": "Select a criterion to see what it traces back to. The example is generic.",
       "intent": [
         {
@@ -62,7 +62,7 @@
     "validation": {
       "title": "Two-level validation",
       "tab": "2× Validation",
-      "lead": "Every case checks its criteria at two levels. The maturity stage shown on a case is computed from these checks, never typed by hand."
+      "lead": "Every case checks its criteria at two levels. The maturity stage is computed from the first level, never typed by hand. The second is what the product shows its user."
     },
     "drift": {
       "title": "Drift, and where to fix it",

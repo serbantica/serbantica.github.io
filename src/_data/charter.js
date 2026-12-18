@@ -42,5 +42,11 @@ export default function () {
     throw new Error("SITE_CHARTER.md §6: expected 3 drift rows, each with a meaning and a fix level");
   }
 
-  return { validation, drifts, levels: LEVELS };
+  // §7: table rows "| Thread | `slug` | What it covers |", read for display names.
+  const threads = Object.fromEntries(
+    [...section(md, 7).matchAll(/^\|\s*([^|]+?)\s*\|\s*`([a-z-]+)`\s*\|/gm)].map(([, name, slug]) => [slug, name])
+  );
+  if (Object.keys(threads).length === 0) throw new Error("SITE_CHARTER.md §7: no thread rows found");
+
+  return { validation, drifts, levels: LEVELS, threads };
 }
