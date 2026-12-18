@@ -12,7 +12,7 @@ eleventyComputed:
 {%- set e = c.evaluation -%}
 <article class="case">
   {% if not c.attested %}<p class="preview-note">Preview only: the publish check is not attested.</p>{% endif %}
-  <p class="muted case-kicker">{{ c.sector }} · thread {{ c.thread }}</p>
+  <p class="muted case-kicker">{{ c.sector }} · {{ charter.threads[c.thread] or c.thread }}</p>
   <h1>{{ c.title }}</h1>
   <p class="lead">{{ c.summary }}</p>
   <p class="stage-line"><span class="stage stage-{{ e.stage }}">{{ e.stage }}</span>
