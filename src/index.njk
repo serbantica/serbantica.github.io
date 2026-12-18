@@ -45,7 +45,7 @@ description: AI systems, checked against what they were meant to do. Case studie
   <div class="explainer-tabs" role="tablist" aria-label="Steps of the method" hidden>
     {%- for key in ["benefit", "criteria", "validation", "drift"] %}
     <button type="button" role="tab" id="tab-{{ key }}" aria-controls="step-{{ key }}" aria-selected="false" tabindex="-1">
-      <span class="step-number">{{ loop.index }}</span> {{ s[key].title }}
+      <span class="step-number">{{ loop.index }}</span> {{ s[key].tab or s[key].title }}
     </button>
     {%- endfor %}
   </div>
