@@ -4,7 +4,7 @@ Every case study follows the author's **P-C-F-R-O** structure:
 
 - **P — Problem**: the benefit and the beneficiary, and the intent behind them. It opens with **Discovery**: what the whole product offers a client, before anything about our validation feature.
 - **C — Criteria**: measurable thresholds that make the benefit checkable. The owner chooses and defends each one; some protect the benefit, others guard against a risk to it.
-- **F — Flow**: the flow and architecture, with replaceable parts visibly marked.
+- **F — Flow**: the flow and architecture, with replaceable parts visibly marked. It ends with **Applying this to your system**: how the same method would be applied to a client's own system.
 - **R — Result**: what was measured, always including validation of the criteria in use.
 - **O — Only if asked**: technical detail. It lives in the repo, and the page only points to it.
 
@@ -120,6 +120,23 @@ flowchart LR
 | Component | Role | Replaceable | Current choice |
 |---|---|---|---|
 | | | yes / no | |
+
+### Applying this to your system
+
+<!-- How the owner would apply this case's method to a client's own system, written to the client ("I", "you").
+     The five steps are the same in every case; only their concrete content differs.
+     Promise nothing the case has not measured. The last line is required: say plainly which parts
+     of this case are simulated or rule-based, and where the client's real agent or LLM would plug in. -->
+
+1. **Discovery with you:** <the first questions, specific to this kind of system>
+2. **Intent and criteria, written together:** <what we write down, who owns the intent, which of this case's criteria are likely to carry over and which are rewritten>
+3. **Where the check sits in your system:** <the hook, monitor or contract, the exact point in your flow where it sits, and where your own agent plugs in>
+4. **Who approves:** <who owns the intent, and who approves a change to a criterion or a threshold>
+5. **What CI computes, and what you see in use:** <the stage and criteria computed on every change, and the view where your users see the criteria>
+
+- **What I need from you:** <access, logs, owners, sample data>
+- **What you get:** <what stays with you at the end>
+- **Real or simulated in this case:** <which parts are simulated or rule-based, and what that leaves unproven for your system>
 
 ## R — Result
 
