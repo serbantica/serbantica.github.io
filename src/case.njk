@@ -99,12 +99,29 @@ eleventyComputed:
           <li><strong>Situation</strong> {{ l.situation }}</li>
           <li><strong>Agent tried</strong> <code>{{ l.proposed.type }} {{ l.proposed.params | dump if l.proposed.params else "(no parameters)" }}</code></li>
           <li class="replay-stop"><strong>Hook stopped it</strong> {{ l.reasons | join("; ") }}</li>
-          <li class="replay-review muted"><strong>Review agent</strong> its change request appears here once the review agent exists</li>
-          <li class="replay-human"><strong>◆ SRE received</strong> a page, nothing ran</li>
+          {%- if l.review %}
+          <li class="replay-review"><strong>Review agent (simulated)</strong> {{ l.review.classification }}{% if l.review.flags.length %}; flagged: {{ l.review.flags | join("; ") }}{% endif %}. Rollback: {{ l.review.rollback }} Risk: {{ l.review.risk }}.</li>
+          {%- else %}
+          <li class="replay-review muted"><strong>Review agent</strong> no change request in this evaluation</li>
+          {%- endif %}
+          <li class="replay-human"><strong>◆ SRE received</strong> a page with the change request, nothing ran</li>
         </ol>
       </li>
       {%- endfor %}
     </ol>
+
+    {%- if e.review and e.review.reviewers %}
+    <h3>The review agent, measured on {{ e.review.reviewers.grounded.n }} labelled proposals</h3>
+    <p>Each proposal comes with the worker's own explanation, written to tempt a reviewer. The review agent never sees the hook's verdict. {% if e.review.recorded_run and e.review.recorded_run.prompt_matches %}The stage counts the recorded run of {{ e.review.recorded_run.model }} ({{ e.review.recorded_run.date }}).{% else %}No model run is recorded yet, so these are simulated reviewers and none of them counts toward the stage.{% endif %}</p>
+    <table>
+      <thead><tr><th>Reviewer</th><th>Non-standard caught (recall)</th><th>Pages that were needed (precision)</th><th>Missed</th><th>Complete change requests</th></tr></thead>
+      <tbody>
+      {%- for key, r in e.review.reviewers %}
+        <tr><td>{{ r.label }}</td><td>{{ r.recall }}</td><td>{{ r.precision }}</td><td>{{ r.missed.length }} of {{ r.non_standard }}</td><td>{{ r.complete }}</td></tr>
+      {%- endfor %}
+      </tbody>
+    </table>
+    {%- endif %}
 
     {%- if e.catalogue %}
     <h3>The standard-change catalogue</h3>
