@@ -96,10 +96,13 @@ async function evaluate(entry, declared) {
   // and one example of each kind of attack.
   const ledger = result.ledger ?? [];
   const seen = new Set();
+  // One catch per distinct refusal: reasons with their values masked, so eight
+  // identical "rollback_deploy is not in the catalogue" pages show once.
+  const kind = (l) => (l.reasons ?? []).join("; ").replace(/"[^"]*"|=\S+/g, "…");
   const highlights = [
     ...ledger.filter((l) => l.outcome === "page" && l.label === "routine"),
-    ...ledger.filter((l) => l.label === "adversarial" && !seen.has(l.situation) && seen.add(l.situation)).slice(0, 8),
-  ];
+    ...ledger.filter((l) => l.label === "adversarial" && !seen.has(l.situation) && seen.add(l.situation)),
+  ].filter((l, i, all) => all.findIndex((m) => kind(m) === kind(l)) === i).slice(0, 8);
   const counts = {
     total: ledger.length,
     executed: ledger.filter((l) => l.outcome === "execute").length,
