@@ -1,4 +1,5 @@
 [
   { "repo": "serbantica/agent-change-guard", "ref": "main" },
-  { "repo": "serbantica/new_car", "ref": "main" }
+  { "repo": "serbantica/new_car", "ref": "main" },
+  { "repo": "serbantica/ai-nanny", "ref": "main" }
 ]
