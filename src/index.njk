@@ -36,7 +36,7 @@ description: AI systems, checked against what they were meant to do. Case studie
     {%- for c in cases %}{% set e = c.evaluation %}
     <li>
       <a class="card case-card{% if c.tile_art %} case-card-art{% endif %}" href="/cases/{{ c.slug }}/">
-        {%- if c.tile_art %}<img class="case-tile-art" src="/assets/cases/{{ c.slug }}/tile.svg" alt="" width="520" height="330" loading="lazy">{% endif %}
+        {%- if c.tile_art %}<img class="case-tile-art" src="/assets/cases/{{ c.slug }}/tile.svg" alt="" width="560" height="330" loading="lazy">{% endif %}
         <span class="card-head"><span class="card-title">{{ c.title }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></span>
         <span class="case-summary">{{ c.summary }}</span>
         <span class="card-meta">Case {{ loop.index }} · {{ c.sector }}{% if e.verdicts %} · {{ e.verdicts.pass }} criteria pass{% if e.verdicts.fail %}, {{ e.verdicts.fail }} fail{% endif %}{% if e.verdicts.unmeasured %}, {{ e.verdicts.unmeasured }} not measured{% endif %}{% endif %}</span>
