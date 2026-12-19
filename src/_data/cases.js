@@ -144,7 +144,7 @@ async function evaluate(entry, declared) {
     // Python booleans in a case's report read as yes/no on the page.
     const shown = typeof value === "string" ? value.replace(/\bTrue\b/g, "yes").replace(/\bFalse\b/g, "no") : value;
     // A value measured on a simulated stand-in says so on the page.
-    const marked = c.simulated === true && typeof shown === "string" ? `${shown} (simulated reviewer, not counted)` : shown;
+    const marked = c.simulated === true && typeof shown === "string" ? `${shown} (${c.simulated_label ?? "simulated reviewer"}, not counted)` : shown;
     return { id, pass, value: marked, threshold: c.threshold };
   });
   const verdicts = {
