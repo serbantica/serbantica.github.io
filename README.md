@@ -5,7 +5,7 @@ Source of a personal website that presents AI prototypes as case studies, each l
 Live site: https://serbantica.github.io/
 
 - [`SITE_CHARTER.md`](SITE_CHARTER.md): the site's constitution: principles, rules and decisions.
-- [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md): the structure every case study follows.
+- [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md): the structure every case study follows.
 
 Built with [Eleventy](https://www.11ty.dev/) and deployed to GitHub Pages by GitHub Actions. Build locally with `npm ci && npm run build`.
 

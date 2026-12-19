@@ -7,7 +7,7 @@ This charter is the constitution of the site. It records the decisions every cas
 The site presents AI prototypes as case studies. Each case links to its own public GitHub repository. Everything is built on the owner's personal accounts, in cloud sessions, and written in English.
 
 In scope:
-- case studies of prototypes, each following [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md);
+- case studies of prototypes, each following [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md);
 - a home page that explains what the site is and how its cases are built.
 
 Out of scope for now:
@@ -96,7 +96,7 @@ Rules:
 
 ## 9. Case studies
 
-Every case follows [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md), which uses the author's P-C-F-R-O structure: **Problem** (benefit and beneficiary), **Criteria**, **Flow** (flow and architecture), **Result**, and **Only if asked** (technical detail, which lives in the repo). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
+Every case follows [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md), which uses the author's P-C-F-R-O structure: **Problem** (benefit and beneficiary), **Criteria**, **Flow** (flow and architecture), **Result**, and **Only if asked** (technical detail, which lives in the repo). Each case repo's README follows the template, and the site page is generated from that README. The README is the single source of a case. The site page is never edited separately. The README shows the current state of the case. Its history (the intent change log, the criteria change log and the human-agreement checks for automated judges) lives in log files in the case repo, linked from the README.
 
 **Editorial check.** Before a case or page is published, and in every review of the live site, its text is read against this list:
 
