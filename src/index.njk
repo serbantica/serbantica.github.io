@@ -8,6 +8,7 @@ description: AI systems, checked against what they were meant to do. Case studie
   <p class="lead">{{ site.tagline }}</p>
 </section>
 
+<div class="about-row">
 <section class="about" id="about" aria-labelledby="about-title">
   <div>
     <h2 id="about-title">{{ site.about.greeting }}</h2>
@@ -19,6 +20,14 @@ description: AI systems, checked against what they were meant to do. Case studie
     </ul>
   </div>
 </section>
+<aside class="aim" aria-labelledby="aim-title">
+  <img src="/assets/aim-robot.png" alt="" width="64" height="79">
+  <div>
+    <h2 id="aim-title">Hi, AI’m</h2>
+    <p>I propose, he decides.</p>
+  </div>
+</aside>
+</div>
 
 <section class="case-list" id="cases" aria-labelledby="cases-title">
   <h2 id="cases-title">Cases</h2>
@@ -26,7 +35,8 @@ description: AI systems, checked against what they were meant to do. Case studie
   <ul>
     {%- for c in cases %}{% set e = c.evaluation %}
     <li>
-      <a class="card case-card" href="/cases/{{ c.slug }}/">
+      <a class="card case-card{% if c.tile_art %} case-card-art{% endif %}" href="/cases/{{ c.slug }}/">
+        {%- if c.tile_art %}<img class="case-tile-art" src="/assets/cases/{{ c.slug }}/tile.svg" alt="" width="520" height="330" loading="lazy">{% endif %}
         <span class="card-head"><span class="card-title">{{ c.title }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></span>
         <span class="case-summary">{{ c.summary }}</span>
         <span class="card-meta">Case {{ loop.index }} · {{ c.sector }}{% if e.verdicts %} · {{ e.verdicts.pass }} criteria pass{% if e.verdicts.fail %}, {{ e.verdicts.fail }} fail{% endif %}{% if e.verdicts.unmeasured %}, {{ e.verdicts.unmeasured }} not measured{% endif %}{% endif %}</span>

@@ -58,6 +58,15 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 .about { margin-top: 2rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
 .about h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.about-row { margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 0.9rem; align-items: start; }
+.about-row .about { margin-top: 0; }
+.aim { display: flex; align-items: center; gap: 0.8rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.aim img { width: 64px; height: auto; flex: none; animation: aim-float 3s ease-in-out infinite; }
+@keyframes aim-float { 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .aim img { animation: none; } }
+.aim h2 { margin: 0; font-size: 1.25rem; }
+.aim p { margin: 0.2rem 0 0; color: var(--body); font-size: 0.95rem; white-space: nowrap; }
+@media (max-width: 640px) { .about-row { grid-template-columns: 1fr; } .aim { max-width: none; } }
 .about p { margin: 0; color: var(--body); }
 .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.9rem 0 0; }
 .pills a { display: inline-block; font-size: 0.875rem; color: var(--fg); text-decoration: none; background: #fff; border: 1px solid #e0e0ea; border-radius: 999px; padding: 0.25rem 0.8rem; }
@@ -158,3 +167,14 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .fix-levels li.lit { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 600; }
 .stamp { margin-top: 2rem; font-size: 0.8rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Optional case art: animated hero on the case page, static picture on the home tile. */
+.case-hero { float: right; width: min(42%, 340px); height: auto; margin: 0 0 0.5rem 1.25rem; }
+.case-card-art { grid-template-columns: 1fr auto; column-gap: 1.25rem; }
+.case-card-art > :not(.case-tile-art) { grid-column: 1; }
+.case-tile-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 170px; height: auto; }
+@media (max-width: 640px) {
+  .case-hero { float: none; display: block; width: min(80%, 300px); margin: 0 auto 0.75rem; }
+  .case-card-art { grid-template-columns: 1fr; }
+  .case-tile-art { grid-column: 1; grid-row: 1; width: 150px; justify-self: start; }
+}
