@@ -9,6 +9,7 @@
   --line: #e8e8f0;
   --accent: #4f46e5;
   --accent-soft: #eef0ff;
+  --ai: #1384c2; /* deeper tone of the AI'm robot's cyan, readable on white (4.1:1) */
   --pass: #166534;
   --pass-soft: #e8f7ee;
   --pass-line: #bfe6cd;
@@ -46,7 +47,8 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 /* Header and footer */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; min-height: 4rem; }
 .site-title { font-weight: 700; font-size: 1.2rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
-.site-title .accent { color: var(--accent); }
+.site-title .accent { color: var(--ai); }
+.ai { color: var(--ai); }
 .site-header nav { display: flex; gap: 1.4rem; font-size: 0.95rem; }
 .site-header nav a { color: var(--fg); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }

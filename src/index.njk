@@ -4,7 +4,7 @@ description: AI systems, checked against what they were meant to do. Case studie
 ---
 {%- set s = method.steps -%}
 <section class="hero">
-  <h1>{{ site.headline }}</h1>
+  <h1>{{ site.headline | replace("AI", '<span class="ai">AI</span>') | safe }}</h1>
   <p class="lead">{{ site.tagline }}</p>
 </section>
 
