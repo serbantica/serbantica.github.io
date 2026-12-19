@@ -58,6 +58,13 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
 .about { margin-top: 2rem; background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.5rem; }
 .about h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.about-row { margin-top: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 0.9rem; align-items: start; }
+.about-row .about { margin-top: 0; }
+.aim { display: flex; align-items: center; gap: 0.8rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.aim img { width: 48px; height: auto; flex: none; }
+.aim h2 { margin: 0; font-size: 1.25rem; }
+.aim p { margin: 0.2rem 0 0; color: var(--body); font-size: 0.95rem; white-space: nowrap; }
+@media (max-width: 640px) { .about-row { grid-template-columns: 1fr; } .aim { max-width: none; } }
 .about p { margin: 0; color: var(--body); }
 .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.9rem 0 0; }
 .pills a { display: inline-block; font-size: 0.875rem; color: var(--fg); text-decoration: none; background: #fff; border: 1px solid #e0e0ea; border-radius: 999px; padding: 0.25rem 0.8rem; }
