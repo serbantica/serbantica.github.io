@@ -158,3 +158,14 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .fix-levels li.lit { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 600; }
 .stamp { margin-top: 2rem; font-size: 0.8rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Optional case art: animated hero on the case page, static picture on the home tile. */
+.case-hero { float: right; width: min(42%, 340px); height: auto; margin: 0 0 0.5rem 1.25rem; }
+.case-card-art { grid-template-columns: 1fr auto; column-gap: 1.25rem; }
+.case-card-art > :not(.case-tile-art) { grid-column: 1; }
+.case-tile-art { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 170px; height: auto; }
+@media (max-width: 640px) {
+  .case-hero { float: none; display: block; width: min(80%, 300px); margin: 0 auto 0.75rem; }
+  .case-card-art { grid-template-columns: 1fr; }
+  .case-tile-art { grid-column: 1; grid-row: 1; width: 150px; justify-self: start; }
+}

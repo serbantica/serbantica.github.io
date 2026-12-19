@@ -172,7 +172,10 @@ export default async function () {
     }
     const evaluation = await evaluate(entry, c.declared_stage);
     console.log(`[cases] ${entry.repo}: stage ${evaluation.stage}`);
-    cases.push({ ...c, slug: entry.repo.split("/")[1], repo_full: entry.repo, attested, evaluation });
+    const slug = entry.repo.split("/")[1];
+    // Optional case art kept in this repo: hero.svg (animated, case page) and tile.svg (static, home tile).
+    const art = (f) => existsSync(new URL(`../assets/cases/${slug}/${f}`, import.meta.url));
+    cases.push({ ...c, slug, repo_full: entry.repo, attested, evaluation, hero: art("hero.svg"), tile_art: art("tile.svg") });
   }
   return cases;
 }
