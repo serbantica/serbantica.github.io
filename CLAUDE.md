@@ -5,7 +5,7 @@ Standing instructions for every session in this repo. The repo is public, so thi
 ## Source of truth
 
 - [`SITE_CHARTER.md`](SITE_CHARTER.md): the decisions, principles and rules. Read it before any substantive change.
-- [`CASE_TEMPLATE.md`](CASE_TEMPLATE.md): the structure of every case study and of every case repo's README.
+- [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md): the structure of every case study and of every case repo's README.
 
 The idea backlog is kept privately, outside this repo. Do not create one here.
 
