@@ -177,5 +177,6 @@ export default async function () {
     const art = (f) => existsSync(new URL(`../assets/cases/${slug}/${f}`, import.meta.url));
     cases.push({ ...c, slug, repo_full: entry.repo, attested, evaluation, hero: art("hero.svg"), tile_art: art("tile.svg") });
   }
-  return cases;
+  // caseRepos.json lists cases in the order they were added; the site shows the newest first.
+  return cases.reverse();
 }
