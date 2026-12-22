@@ -1,0 +1,27 @@
+{
+  "title": "How I build",
+  "lead": "Agents do most of the building. I set the direction and own the decisions.",
+  "practices": [
+    {
+      "text": "The intent is written down before any agent starts.",
+      "proof": "This site began with its [charter](https://github.com/serbantica/serbantica.github.io/blob/main/SITE_CHARTER.md), and each case README states the intent apart from the criteria."
+    },
+    {
+      "text": "What matters lives in files, not in a conversation, so the next session starts from the same place.",
+      "proof": "The [standing instructions](https://github.com/serbantica/serbantica.github.io/blob/main/CLAUDE.md) that agents read first are in the repository."
+    },
+    {
+      "text": "Agents propose changes as pull requests. Some I check and merge myself: the diff, the page, the automated checks. For others, the agent shows me the diff and merges only after I approve. Nothing goes straight to main.",
+      "proof": "The [pull requests](https://github.com/serbantica/serbantica.github.io/pulls?q=is%3Apr) of this site are public, and GitHub is set to refuse direct pushes to its main branch."
+    },
+    {
+      "text": "Scripts check first, an LLM only where a script cannot answer, a person where the intent itself is in question.",
+      "proof": "In [Catching the audacious agent](/cases/agent-change-guard/), fixed rules decide what may run and the LLM reviewer only advises."
+    },
+    {
+      "text": "At every handoff the work is compared with the intent, not only with the previous step.",
+      "proof": null,
+      "open": "No public proof yet. A later solution, built this way from start to finish, is meant to provide it."
+    }
+  ]
+}

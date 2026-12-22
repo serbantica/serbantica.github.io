@@ -126,7 +126,15 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .replay .replay-human strong { color: var(--fg); }
 @media (max-width: 34rem) { .replay li { grid-template-columns: 1fr; gap: 0; } }
 
-/* Method explainer (home page) */
+/* How I build: each practice with where to check it */
+.practices { padding-left: 1.4rem; margin: 1.5rem 0 0; display: grid; gap: 1.1rem; }
+.practices li::marker { color: var(--accent); font-weight: 600; }
+.practices p { margin: 0; }
+.practices .proof { margin-top: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+.practices .proof strong { font-weight: 500; }
+.practices .proof-open { color: var(--warn); }
+
+/* Method explainer (How I build page) */
 .explainer { margin-top: 2.5rem; }
 .explainer h2 { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
 .explainer .section-title { font-size: 1.4rem; margin-top: 0; }
