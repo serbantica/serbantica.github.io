@@ -8,7 +8,9 @@ The site presents AI prototypes as case studies. Each case links to its own publ
 
 In scope:
 - case studies of prototypes, each following [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md);
-- a home page that explains what the site is and how its cases are built.
+- a home page that shows what the owner builds, with the cases as solutions;
+- a statement of how the owner works with AI agents, with a link to what demonstrates it;
+- one About page, written by the owner and dated: the pattern he keeps seeing, the position he takes on it, and what would change his mind.
 
 Out of scope for now:
 - news commentary (phase 1 has none; see §12);
