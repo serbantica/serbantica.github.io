@@ -49,9 +49,13 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .site-title { font-weight: 700; font-size: 1.2rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
 .site-title .accent { color: var(--ai); }
 .ai { color: var(--ai); }
-.site-header nav { display: flex; gap: 1.4rem; font-size: 0.95rem; }
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; font-size: 0.95rem; }
 .site-header nav a { color: var(--fg); text-decoration: none; }
 .site-header nav a:hover { color: var(--accent); }
+.site-header nav .nav-chat { background: var(--ai); color: #fff; font-weight: 600; padding: 0.4rem 0.95rem; border-radius: 999px; }
+.site-header nav .nav-chat:hover { color: #fff; filter: brightness(0.9); }
+/* On a phone the button sits next to the name, above the links. */
+@media (max-width: 640px) { .site-header { position: relative; padding-top: 0.75rem; } .site-header nav .nav-chat { position: absolute; top: 0.4rem; right: 0; } }
 .site-footer { margin-top: 4rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); }
 .site-footer a { color: inherit; }
 
