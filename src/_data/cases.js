@@ -72,11 +72,54 @@ function parse(text, repo) {
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
   // Relative links point into the case repo.
   const base = `https://github.com/${repo}/blob/HEAD/`;
-  const env = {};
-  const html = md
-    .render(stripSummary(stripAuthorOnly(body), data.summary), env)
-    .replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
-  return { ...data, html };
+  const render = (text) =>
+    md.render(text, {}).replace(/href="(?!https?:|#|mailto:)([^"]+)"/g, (_, p) => `href="${base}${p}"`);
+  return { ...data, ...layout(stripSummary(stripAuthorOnly(body), data.summary), render) };
+}
+
+// Names shown for the folded parts; the README keeps the P-C-F-R-O headings.
+const FOLDED = {
+  P: "Discovery and intent",
+  C: "Criteria in detail",
+  F: "Flow and architecture",
+  R: "Results and limits",
+  O: "Technical detail",
+};
+
+// Orders the README for a reader: the problem, the decision and how it applies to
+// their system stay open; everything else follows, folded. No text is dropped.
+function layout(body, render) {
+  const lift = (title) => {
+    const m = body.match(new RegExp(`^### ${title}\\n([\\s\\S]*?)(?=^#{2,3} |(?![\\s\\S]))`, "m"));
+    if (!m) return null;
+    body = body.replace(m[0], () => "");
+    return render(m[1]);
+  };
+  const decision = lift("Decision");
+  const applying = lift("Applying this to your system");
+  const parts = body.split(/^(?=## )/m);
+  let problem = "";
+  const before = [];
+  const folded = [];
+  for (const part of parts) {
+    const m = part.match(/^## (([PCFRO]) — .*)\n([\s\S]*)$/);
+    if (!m) {
+      if (part.trim()) before.push(render(part));
+      continue;
+    }
+    let text = m[3];
+    if (m[2] === "P") {
+      // The benefit and beneficiary stay open; Discovery and Intent fold. When Discovery
+      // comes first, the lines between it and Intent are the ones to show.
+      const lead = text.match(/^\*\*Beneficiary:\*\*[\s\S]*?(?=^### |(?![\s\S]))/m);
+      if (lead) {
+        problem = render(lead[0]);
+        text = text.replace(lead[0], () => "");
+      }
+    }
+    if (text.trim()) folded.push({ key: m[2], title: FOLDED[m[2]], html: render(text) });
+  }
+  return { decision, applying, problem, before: before.join(""), folded };
 }
 
 async function checkout({ repo, ref }) {

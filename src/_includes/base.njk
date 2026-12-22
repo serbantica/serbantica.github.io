@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body{% if page.url == "/" %} class="home"{% endif %}>
   <header class="site-header">
     <a class="site-title" href="/">{{ site.name }} <span class="accent">+ AI</span></a>
     <nav aria-label="Site">

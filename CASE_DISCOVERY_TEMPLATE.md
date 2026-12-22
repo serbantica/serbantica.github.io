@@ -127,6 +127,16 @@ flowchart LR
 |---|---|---|---|
 | | | yes / no | |
 
+### Decision
+
+<!-- The one choice that shaped this case, in four short lines, in plain words.
+     The first three are close to an Architecture Decision Record. The last one names the new fact that would reopen it. -->
+
+- **Chosen:** <what was chosen>
+- **Rejected:** <the alternative that was left out>
+- **Why:** <one sentence>
+- **What would reopen it:** <the new fact that would change the choice>
+
 ### Applying this to your system
 
 <!-- How the owner would apply this case's method to a client's own system, written to the client ("I", "you").
