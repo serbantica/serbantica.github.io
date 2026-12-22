@@ -66,6 +66,8 @@ function parse(text, repo) {
   const body = m[2];
   if (data.publish_check?.date) data.publish_check.date = isoDate(data.publish_check.date);
   if (!THREADS.includes(data.thread)) throw new Error(`${repo}: unknown thread "${data.thread}"`);
+  for (const k of ["need", "does", "agents"])
+    if (data.solution && !data.solution[k]) throw new Error(`${repo}: solution.${k} is missing`);
   if (data.live_url && !/^https:\/\//.test(data.live_url)) throw new Error(`${repo}: live_url must be an https URL`);
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
   // Relative links point into the case repo.
@@ -174,8 +176,9 @@ export default async function () {
     console.log(`[cases] ${entry.repo}: stage ${evaluation.stage}`);
     const slug = entry.repo.split("/")[1];
     // Optional case art kept in this repo: hero.svg (animated, case page) and tile.svg (static, home tile).
+    // A case with its own link-preview image has assets/previews/<slug>.png; the others use the home one.
     const art = (f) => existsSync(new URL(`../assets/cases/${slug}/${f}`, import.meta.url));
-    cases.push({ ...c, slug, repo_full: entry.repo, attested, evaluation, hero: art("hero.svg"), tile_art: art("tile.svg") });
+    cases.push({ ...c, slug, repo_full: entry.repo, attested, evaluation, hero: art("hero.svg"), tile_art: art("tile.svg"), preview: art(`../../previews/${slug}.png`) });
   }
   // caseRepos.json lists cases in the order they were added; the site shows the newest first.
   return cases.reverse();
