@@ -49,7 +49,7 @@ description: I design and build software with AI agents working inside it. Worki
       {%- endif %}
       <div class="card-text">
         <p class="card-head"><span class="card-meta">{{ c.sector.split(" (")[0] }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></p>
-        <h3 class="card-title">{{ c.solution.need if c.solution else c.title }}</h3>
+        <h3 class="card-title"><a href="/cases/{{ c.slug }}/">{{ c.solution.need if c.solution else c.title }}</a></h3>
         <p class="case-summary">{{ c.solution.does if c.solution else c.summary }}</p>
         {%- if c.solution %}
         <p class="card-meta">{{ c.solution.agents }}</p>
