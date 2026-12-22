@@ -67,7 +67,7 @@ Three kinds of drift, and the level at which each is usually fixed:
 
 Fix at the right level: **implementation**, **criteria** or **intent**. A change to a threshold is a criteria change: it is logged with its reason, never made silently.
 
-The home page's method explainer reads §4 and this table at build time, and the build fails if it cannot. Keep their shape when editing them.
+The method explainer on the How I build page reads §4 and this table at build time, and the build fails if it cannot. Keep their shape when editing them.
 
 ## 7. Central threads
 

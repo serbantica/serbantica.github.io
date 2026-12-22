@@ -1,4 +1,4 @@
-// Reads SITE_CHARTER.md at build time so the home page's method explainer
+// Reads SITE_CHARTER.md at build time so the method explainer (How I build page)
 // shows the charter's own wording for two-level validation (§4) and the
 // deviation model (§6). The charter stays the single source; if its shape
 // changes so that these parts cannot be read, the build fails loudly
