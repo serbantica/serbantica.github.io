@@ -7,6 +7,8 @@ const labels = JSON.parse(readFileSync(new URL("./src/_data/labels.json", import
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  // At the root, so the live pages of the case repos show it too.
+  eleventyConfig.addPassthroughCopy("src/favicon.ico");
   // Links inside a sentence kept in a data file.
   const md = new MarkdownIt({ html: false });
   eleventyConfig.addFilter("mdInline", (text) => md.renderInline(text));
