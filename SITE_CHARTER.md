@@ -10,11 +10,11 @@ In scope:
 - case studies of prototypes, each following [`CASE_DISCOVERY_TEMPLATE.md`](CASE_DISCOVERY_TEMPLATE.md);
 - a home page that shows what the owner builds, with the cases as solutions;
 - a statement of how the owner works with AI agents, with a link to what demonstrates it;
+- runnable demos that need a small server, under the conditions in §11;
 - one About page, approved by the owner and dated: who he is and what to come to him for, the pattern he keeps seeing, and the position he takes on it.
 
 Out of scope for now:
-- news commentary (phase 1 has none; see §12);
-- runnable demos hosted outside GitHub Pages (later, see §11).
+- news commentary (phase 1 has none; see §12).
 
 ## 2. Central concept: benefit for a beneficiary
 
@@ -131,8 +131,10 @@ The rule applies from the moment a case enters this repo. The idea backlog is ke
 - A static site on GitHub Pages, built and deployed by GitHub Actions. Generator: Eleventy.
 - Simulated dashboards are static pages (JS plus precomputed data) with no server.
 - Case pages are generated at build time from each case repo's README.
-- Runnable demos come later and will be deployed to the owner's VPS through Actions. That is out of scope now.
-- No secrets or credentials in the repo.
+- A runnable demo that needs a server runs on Cloudflare Workers, on the free plan, and is deployed through Actions. Moving a demo elsewhere, such as the owner's VPS, is a change to this charter.
+- Such a demo has a fixed monthly spend cap. When the cap is reached it stops, and the page still works without it.
+- Before a visitor writes anything, the demo says that they are talking to an AI, where their text goes and what is kept. The demo keeps nothing they write without their explicit consent.
+- No secrets or credentials in the repo. A demo's keys live in the settings of the service that runs or deploys it.
 
 ## 12. Phases
 
