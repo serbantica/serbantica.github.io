@@ -23,4 +23,8 @@ Neither variable is set in CI, so a preview never reaches the live site.
 
 For each case it builds, the site downloads the case repo, runs its tests and its evaluation (`npm test`, `npm run eval`), and reads `results/eval.json`. The stage on the page and the ledger come from that run, never from text typed into the page (charter §8). If the case's tests fail, the stage falls back to the owner-declared stage.
 
+The home page's card for a case comes from the `solution` block in the same README front matter. Without it, the card shows the case's title and summary.
+
+The images shown when a page is shared (`src/assets/previews/`) are drawn by `node scripts/link-previews.cjs`, run by hand after a change to the headline, the tagline or a case's art.
+
 Text is licensed under [CC BY-NC 4.0](LICENSE-CONTENT), code under the [MIT License](LICENSE).

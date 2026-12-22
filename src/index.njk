@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-description: AI systems, checked against what they were meant to do. Case studies of AI prototypes, each linked to its own public repository.
+description: I design and build software with AI agents working inside it. Working prototypes, each with a live demo and its own public repository.
 ---
 {%- set s = method.steps -%}
 <section class="hero">
@@ -29,18 +29,28 @@ description: AI systems, checked against what they were meant to do. Case studie
 </aside>
 </div>
 
-<section class="case-list" id="cases" aria-labelledby="cases-title">
-  <h2 id="cases-title">Cases</h2>
+<section class="case-list" id="solutions" aria-labelledby="solutions-title">
+  <h2 id="solutions-title">Solutions</h2>
   {%- if cases.length %}
   <ul>
+    {#- The card's words come from the case README (front matter "solution"), like the rest of the case. #}
     {%- for c in cases %}{% set e = c.evaluation %}
-    <li>
-      <a class="card case-card{% if c.tile_art %} case-card-art{% endif %}" href="/cases/{{ c.slug }}/">
-        {%- if c.tile_art %}<img class="case-tile-art" src="/assets/cases/{{ c.slug }}/tile.svg" alt="" width="560" height="330" loading="lazy">{% endif %}
-        <span class="card-head"><span class="card-title">{{ c.title }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></span>
-        <span class="case-summary">{{ c.summary }}</span>
-        <span class="card-meta">Case {{ loop.index }} · {{ c.sector }}{% if e.verdicts %} · {{ e.verdicts.pass }} criteria pass{% if e.verdicts.fail %}, {{ e.verdicts.fail }} fail{% endif %}{% if e.verdicts.unmeasured %}, {{ e.verdicts.unmeasured }} not measured{% endif %}{% endif %}</span>
-      </a>
+    <li class="card case-card{% if c.tile_art %} case-card-art{% endif %}">
+      {%- if c.tile_art %}
+      <img class="case-tile-art" src="/assets/cases/{{ c.slug }}/tile.svg" alt="" width="560" height="330" loading="lazy">
+      {%- endif %}
+      <div class="card-text">
+        <p class="card-head"><span class="card-meta">{{ c.sector.split(" (")[0] }}</span> <span class="stage stage-{{ e.stage }}">{{ e.stage }}</span></p>
+        <h3 class="card-title">{{ c.solution.need if c.solution else c.title }}</h3>
+        <p class="case-summary">{{ c.solution.does if c.solution else c.summary }}</p>
+        {%- if c.solution %}
+        <p class="card-meta">{{ c.solution.agents }}</p>
+        {%- endif %}
+        <p class="card-links">
+          {%- if c.live_url %}<a href="{{ c.live_url }}">Live demo<span class="visually-hidden">: {{ c.title }}</span> →</a>{% endif %}
+          <a href="/cases/{{ c.slug }}/">Case: {{ c.title }}</a>
+        </p>
+      </div>
     </li>
     {%- endfor %}
   </ul>

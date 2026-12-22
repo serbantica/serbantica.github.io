@@ -38,6 +38,10 @@ title: ""                  # Short name of the case
 summary: ""                # One sentence: who benefits, and how
 thread: ""                 # One of: benefit-invariant | multi-agent-flows | human-ai
 sector: ""                 # The sector the case is set in. No two consecutive cases share a sector
+solution:                  # The case's card on the home page: what it offers, in plain words
+  need: ""                 # The need it answers, as a short title. No result stronger than the measured one
+  does: ""                 # One sentence: what the system does
+  agents: ""               # What is live, simulated or rule-based today
 declared_stage: concept    # Owner-declared only: concept | decision-model
 repo: ""                   # https://github.com/<owner>/<case-repo>
 live_url: ""               # Optional: where the product shows its criteria in use (charter §4), e.g. a static dashboard

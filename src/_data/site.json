@@ -2,12 +2,13 @@
   "title": "Serban Tica + AI",
   "name": "Serban Tica",
   "headline": "Human in the AI loop",
-  "tagline": "AI systems, checked against what they were meant to do.",
+  "tagline": "I design and build software with AI agents working inside it.",
   "lang": "en",
+  "url": "https://serbantica.github.io",
   "repoUrl": "https://github.com/serbantica/serbantica.github.io",
   "about": {
     "greeting": "Hi, I'm Serban.",
-    "text": "As an AI engineer and consultant, I work on generative AI, multi-agent systems and cloud-native architecture. Most of what I build is the layer other people's AI work depends on: instrumentation, evaluation, orchestration. The cases below show it on small prototypes, each with its criteria measured and its gaps left visible.",
+    "text": "I'm an AI engineer and consultant. I work on generative AI, multi-agent systems and cloud-native architecture: software where agents take over the routine work, keep watch when nobody can, and leave people the time and the facts for the decisions that matter.",
     "links": [
       {
         "label": "GitHub",

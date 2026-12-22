@@ -8,6 +8,7 @@ layout: base.njk
 eleventyComputed:
   title: "{{ c.title }}"
   description: "{{ c.summary }}"
+  preview_image: "{{ c.slug if c.preview else 'home' }}"
 ---
 {%- set e = c.evaluation -%}
 <article class="case">
