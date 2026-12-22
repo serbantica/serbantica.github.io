@@ -113,6 +113,27 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .case-meta dd { margin: 0; }
 .mermaid { margin: 1rem 0; text-align: center; }
 
+/* Case page: what a reader needs stays open, the evidence folds. */
+.decision { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin-top: 2rem; }
+.decision h2 { margin-top: 0; }
+.decision ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.contact-line { margin: 2rem 0 0; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold > summary { cursor: pointer; padding: 0.85rem 0; font-weight: 600; font-size: 1.1rem; }
+.fold > summary:hover { color: var(--accent); }
+.fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Home on a laptop: wider, with the solutions in two columns. Reading pages stay narrow. */
+@media (min-width: 1000px) {
+  .home { max-width: 68rem; }
+  .home .case-list ul { grid-template-columns: 1fr 1fr; }
+  .home .case-card-art { grid-template-columns: 1fr; }
+  .home .case-card-art > .card-text { grid-row: 2; }
+  .home .case-tile-art { grid-column: 1; grid-row: 1; justify-self: start; }
+  .home .case-card { align-content: end; }
+}
+
 /* Ledger replay: each catch as a short trace, the stop and the human decision marked. */
 .catches { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
 .catch { padding: 0; overflow: hidden; }
