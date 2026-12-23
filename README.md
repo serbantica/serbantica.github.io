@@ -27,4 +27,6 @@ The home page's card for a case comes from the `solution` block in the same READ
 
 The images shown when a page is shared (`src/assets/previews/`) are drawn by `node scripts/link-previews.cjs`, run by hand after a change to the headline, the tagline or a case's art.
 
+Visits are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/about/), without cookies. The token is `analyticsToken` in `src/_data/site.json`; it is public by design. Leave it empty to turn counting off. Live pages of the case repos are counted only if they carry the same snippet.
+
 Text is licensed under [CC BY-NC 4.0](LICENSE-CONTENT), code under the [MIT License](LICENSE).
