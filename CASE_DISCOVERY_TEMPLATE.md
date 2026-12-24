@@ -1,6 +1,6 @@
 # Case Template
 
-Every case study follows the author's **P-C-F-R-O** structure:
+Every case opens with three short sections for a reader from outside the field: **The problem**, **What we propose** and **Where it stands**. The site shows them first, before any criterion. After them, every case study follows the author's **P-C-F-R-O** structure:
 
 - **P — Problem**: the benefit and the beneficiary, and the intent behind them. It opens with **Discovery**: what the whole product offers a client, before anything about our validation feature.
 - **C — Criteria**: measurable thresholds that make the benefit checkable. The owner chooses and defends each one; some protect the benefit, others guard against a risk to it.
@@ -14,6 +14,7 @@ The README shows the **current state** of the case. Its **history** lives in log
 
 Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short:
 
+- The page opens with the situation, not with what we validate. Someone who reads only the title, the summary and "The problem" can retell the problem to someone else, without the words "agent", "drift" or "harness".
 - Discovery comes first. Its product questions are answered before its validation questions, and the criteria (C) are not negotiated until Discovery has no OPEN field.
 - The benefit and the intent come first and change only by an explicit, recorded decision of their owner (charter §2–3).
 - Each criterion traces to the intent, or to a risk to it, and names which (§3, §6).
@@ -24,18 +25,19 @@ Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short
 How to use it:
 
 1. Copy the README block below into the case repo's `README.md`.
-2. Fill Discovery first, one question at a time, then the front matter and every other section. A field not yet settled says `OPEN`; it is asked, never guessed. Delete the guidance comments (`<!-- ... -->`).
-3. Keep the section headings exactly as written: the site generator relies on them.
-4. Create the three log files in the case repo's `docs/` folder, from the skeletons under [Log files](#log-files).
-5. Fill the case repo's **About** box on GitHub (gear icon on the repo page): the description is the front matter's `summary`, and the website is the case page, `https://serbantica.github.io/cases/<repo>/`. This is a manual step: GitHub keeps these fields in the repo settings, not in a file.
-6. Add the repo to [`src/_data/caseRepos.json`](src/_data/caseRepos.json) in this repo. The case page is built only once the README attests the publish check.
+2. Write the three opening sections last, from Discovery and the results, and keep them in step with both. A case has all three or none.
+3. Fill Discovery first, one question at a time, then the front matter and every other section. A field not yet settled says `OPEN`; it is asked, never guessed. Delete the guidance comments (`<!-- ... -->`).
+4. Keep the section headings exactly as written: the site generator relies on them.
+5. Create the three log files in the case repo's `docs/` folder, from the skeletons under [Log files](#log-files).
+6. Fill the case repo's **About** box on GitHub (gear icon on the repo page): the description is the front matter's `summary`, and the website is the case page, `https://serbantica.github.io/cases/<repo>/`. This is a manual step: GitHub keeps these fields in the repo settings, not in a file.
+7. Add the repo to [`src/_data/caseRepos.json`](src/_data/caseRepos.json) in this repo. The case page is built only once the README attests the publish check.
 
 ## README
 
 ````markdown
 ---
-title: ""                  # Short name of the case
-summary: ""                # One sentence: who benefits, and how
+title: ""                  # The situation or the gain, in the words of the person who has the problem
+summary: ""                # One sentence: who, when, and what they have to decide or do
 thread: ""                 # One of: benefit-invariant | multi-agent-flows | human-ai
 sector: ""                 # The sector the case is set in. No two consecutive cases share a sector
 solution:                  # The case's card on the home page: what it offers, in plain words
@@ -58,6 +60,21 @@ publish_check:
      Until CI exists, the site shows the declared_stage from the front matter. -->
 
 > <One-sentence summary, same as in the front matter.>
+
+## The problem
+
+<!-- Who, at what moment, and what goes wrong today. Who gets hurt by it. No "agent", "drift" or "harness" here.
+     A factual claim about the world carries its public source. -->
+
+## What we propose
+
+<!-- What the person gets, then how it works in about three steps. Agents and the check on them appear here first,
+     with the reason for the check. Say "designed to" for any step that does not run yet. -->
+
+## Where it stands
+
+<!-- What works and what does not, in plain words, no stronger than the measured results.
+     Say what is simulated. The stage and the criteria are added below it by the site's build. -->
 
 ## P — Problem: benefit and beneficiary
 

@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-description: I design and build software with AI agents working inside it. Working prototypes, each with a live demo and its own public repository.
+description: I design and build software with AI agents working inside it, and a validation layer that checks their work. Working prototypes, each with a live demo and its own public repository.
 ---
 <section class="hero">
   <h1>{{ site.headline | replace("AI", '<span class="ai">AI</span>') | safe }}</h1>
@@ -39,6 +39,10 @@ description: I design and build software with AI agents working inside it. Worki
 
 <section class="case-list" id="solutions" aria-labelledby="solutions-title">
   <h2 id="solutions-title">Solutions</h2>
+  <div class="cases-intro">
+    <p><strong>{{ site.cases.title }}</strong></p>
+    <p>{{ site.cases.text }}</p>
+  </div>
   {%- if cases.length %}
   <ul>
     {#- The card's words come from the case README (front matter "solution"), like the rest of the case. #}
@@ -56,7 +60,7 @@ description: I design and build software with AI agents working inside it. Worki
         {%- endif %}
         <p class="card-links">
           {%- if c.live_url %}<a href="{{ c.live_url }}">Live demo<span class="visually-hidden">: {{ c.title }}</span> →</a>{% endif %}
-          <a href="/cases/{{ c.slug }}/">Case: {{ c.title }}</a>
+          <a href="/cases/{{ c.slug }}/">{% if c.solution and c.solution.need == c.title %}Read the case<span class="visually-hidden">: {{ c.title }}</span>{% else %}Case: {{ c.title }}{% endif %}</a>
         </p>
       </div>
     </li>
