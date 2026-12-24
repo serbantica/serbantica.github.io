@@ -87,6 +87,9 @@ eleventyComputed:
     {{ c.applying | safe }}
   </section>
   {%- endif %}
+  {%- if c.slug != "bring-your-problem" %}
+  <p class="contact-line"><a href="{{ site.assistant }}">Try it on your problem</a>: an AI asks what goes wrong in your software or your work, says honestly whether it is worth building something, and writes a draft with you.</p>
+  {%- endif %}
   <p class="contact-line">{{ site.contact }} <a href="{{ site.about.links[2].url }}">Write to me</a> or find me on <a href="{{ site.about.links[1].url }}">LinkedIn</a>.</p>
 
   <h2 class="more-title">The full case</h2>
