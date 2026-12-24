@@ -2,13 +2,13 @@
 layout: base.njk
 permalink: /about/
 title: About
-description: I'm Serban, an AI engineer and consultant. I design and build software with AI agents working inside it.
+description: I'm Serban, an AI engineer and consultant. I design and build software with AI agents working inside it, and a validation layer that checks their work.
 ---
 <article class="case">
 
 # About
 
-I'm Serban, an AI engineer and consultant. I design and build software with AI agents working inside it.
+I'm Serban, an AI engineer and consultant. I design and build software with AI agents working inside it, and a validation layer that checks their work.
 
 You can come to me with a need, and I build the solution around it. Or with a system you already have, and I help you find out whether it still does what you wanted from it. The [solutions](/#solutions) on this site are a good place to start.
 
@@ -26,6 +26,6 @@ This time it was caught at the end. I think the work should be checked against t
 
 Write to me at [serbantica@gmail.com](mailto:serbantica@gmail.com) or on [LinkedIn](https://www.linkedin.com/in/serban-george-tica-74424438/). See also [how I build](/how-i-build/).
 
-<p class="muted">22 December 2026. The views here are my own, not my employer's.</p>
+<p class="muted">24 December 2026. The views here are my own, not my employer's.</p>
 
 </article>
