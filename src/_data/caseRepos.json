@@ -4,5 +4,6 @@
   {"repo": "serbantica/ai-nanny", "ref": "main"},
   {"repo": "serbantica/frost-caught", "ref": "main"},
   {"repo": "serbantica/school-air", "ref": "main"},
-  {"repo": "serbantica/concierge", "ref": "main"}
+  {"repo": "serbantica/concierge", "ref": "main"},
+  {"repo": "serbantica/bring-your-problem", "ref": "main"}
 ]
