@@ -25,12 +25,31 @@ Rules behind the structure are in [`SITE_CHARTER.md`](SITE_CHARTER.md). In short
 How to use it:
 
 1. Copy the README block below into the case repo's `README.md`.
-2. Write the three opening sections last, from Discovery and the results, and keep them in step with both. A case has all three or none.
-3. Fill Discovery first, one question at a time, then the front matter and every other section. A field not yet settled says `OPEN`; it is asked, never guessed. Delete the guidance comments (`<!-- ... -->`).
+2. Fill Discovery first, one question at a time, then the front matter and every other section. A field not yet settled says `OPEN`; it is asked, never guessed. Delete the guidance comments (`<!-- ... -->`).
+3. Write the opening in two passes (see [The opening](#the-opening)). Title, summary, "The problem" and "What we propose" come right after Discovery, before the criteria. "Where it stands" comes after the results. The site build fails if a case has only some of the three sections.
 4. Keep the section headings exactly as written: the site generator relies on them.
 5. Create the three log files in the case repo's `docs/` folder, from the skeletons under [Log files](#log-files).
 6. Fill the case repo's **About** box on GitHub (gear icon on the repo page): the description is the front matter's `summary`, and the website is the case page, `https://serbantica.github.io/cases/<repo>/`. This is a manual step: GitHub keeps these fields in the repo settings, not in a file.
 7. Add the repo to [`src/_data/caseRepos.json`](src/_data/caseRepos.json) in this repo. The case page is built only once the README attests the publish check.
+
+## The opening
+
+A case is a business use case first and an evaluation second. The reader follows one line: in this situation, this person has this problem; here is what we propose; here is what our validation adds; here is how far it got.
+
+| Part | What it answers | Example (School air) |
+|---|---|---|
+| Title | The question or the gain, in the words of the person who has the problem | Pollution this morning: do the children go out? |
+| Summary | Who, when, and what they have to decide | On a school morning in Bucharest, a director decides whether the children play outside, often without knowing how clean the air is. |
+| The problem | What goes wrong today, who gets hurt, and what each mistake costs | A wrong yes exposes the children. A wrong no costs them play and sport. |
+| What we propose | What the person gets; what already exists; **what we add, the validation layer**; about three steps; the criteria that measure it | Air apps already show numbers, and an AI agent can turn them into a decision. What we add is a validation layer that checks the decision, the agent and the person who approves it. |
+| Where it stands | What works, what fails and what is simulated: the product first, then the validation layer | It caught only about half of the bad mornings, and almost half of its alerts were false. |
+
+Check the opening before the criteria are negotiated, and again before publishing:
+
+1. **Retell test.** Someone from outside the field reads the title, the summary and "The problem", and can retell the problem without the words "agent", "drift" or "harness".
+2. **Added value test.** The same person reads "What we propose" and can say what we add to the tools that already exist: the validation layer, what it checks, and why that check is needed.
+3. **Criteria test.** One sentence says which criteria measure the product and which measure the validation layer. Every criterion is in one of the two groups.
+4. **Honesty test.** Nothing in the opening is stronger than the measured results, and a step that does not run yet is described as designed, not as working.
 
 ## README
 
@@ -68,12 +87,14 @@ publish_check:
 
 ## What we propose
 
-<!-- What the person gets, then how it works in about three steps. Agents and the check on them appear here first,
-     with the reason for the check. Say "designed to" for any step that does not run yet. -->
+<!-- What the person gets. Then what already exists, and "What we add is a **validation layer**" with what it checks.
+     Then how it works in about three steps, with the reason for the check. Close with the criteria:
+     which measure the product, which measure the validation layer.
+     Say "designed to" for any step that does not run yet. -->
 
 ## Where it stands
 
-<!-- What works and what does not, in plain words, no stronger than the measured results.
+<!-- What works and what does not, the product first, then the validation layer, in plain words, no stronger than the measured results.
      Say what is simulated. The stage and the criteria are added below it by the site's build. -->
 
 ## P — Problem: benefit and beneficiary
