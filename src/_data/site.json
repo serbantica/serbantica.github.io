@@ -6,6 +6,7 @@
   "lang": "en",
   "url": "https://serbantica.github.io",
   "repoUrl": "https://github.com/serbantica/serbantica.github.io",
+  "analyticsToken": "",
   "contact": "Do you have a system like this, or need one?",
   "about": {
     "greeting": "Hi, I'm Serban.",

@@ -39,6 +39,12 @@
   </main>
   <footer class="site-footer">
     <p>© {{ build.date.slice(0, 4) }} {{ site.name }} · Text under <a href="{{ site.repoUrl }}/blob/main/LICENSE-CONTENT">CC BY-NC 4.0</a>, code under <a href="{{ site.repoUrl }}/blob/main/LICENSE">MIT</a> · <a href="{{ site.repoUrl }}">Source</a></p>
+    {%- if site.analyticsToken %}
+    <p>Visits to this site are counted with Cloudflare Web Analytics, without cookies.</p>
+    {%- endif %}
   </footer>
+  {%- if site.analyticsToken %}
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analyticsToken }}"}'></script>
+  {%- endif %}
 </body>
 </html>
