@@ -80,6 +80,9 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .aim-tasks ul { margin: 0; padding-left: 1.1rem; }
 @media (max-width: 640px) { .about-row { grid-template-columns: 1fr; } .aim { max-width: none; } }
 .about p { margin: 0; color: var(--body); }
+.cases-intro { background: var(--accent-soft); border-radius: var(--radius); padding: 1.1rem 1.5rem; margin: 0 0 1.25rem; }
+.cases-intro p { margin: 0; color: var(--body); }
+.cases-intro strong { color: var(--fg); }
 .pills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0.9rem 0 0; }
 .pills a { display: inline-block; font-size: 0.875rem; color: var(--fg); text-decoration: none; background: #fff; border: 1px solid #e0e0ea; border-radius: 999px; padding: 0.25rem 0.8rem; }
 .pills a:hover { border-color: var(--accent); color: var(--accent); }

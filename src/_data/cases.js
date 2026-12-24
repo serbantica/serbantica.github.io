@@ -86,6 +86,11 @@ const FOLDED = {
   O: "Technical detail",
 };
 
+// The opening of a case, for a reader from outside the field: the situation, what is
+// proposed and how far it got. All three or none; a case without them opens with its
+// beneficiary and intended benefit.
+const OPENING = { problem: "The problem", proposal: "What we propose", standing: "Where it stands" };
+
 // Orders the README for a reader: the problem, the decision and how it applies to
 // their system stay open; everything else follows, folded. No text is dropped.
 function layout(body, render) {
@@ -99,9 +104,15 @@ function layout(body, render) {
   const applying = lift("Applying this to your system");
   const parts = body.split(/^(?=## )/m);
   let problem = "";
+  const opening = {};
   const before = [];
   const folded = [];
   for (const part of parts) {
+    const open = Object.keys(OPENING).find((k) => part.startsWith(`## ${OPENING[k]}\n`));
+    if (open) {
+      opening[open] = render(part.slice(part.indexOf("\n") + 1));
+      continue;
+    }
     const m = part.match(/^## (([PCFRO]) — .*)\n([\s\S]*)$/);
     if (!m) {
       if (part.trim()) before.push(render(part));
@@ -112,14 +123,16 @@ function layout(body, render) {
       // The benefit and beneficiary stay open; Discovery and Intent fold. When Discovery
       // comes first, the lines between it and Intent are the ones to show.
       const lead = text.match(/^\*\*Beneficiary:\*\*[\s\S]*?(?=^### |(?![\s\S]))/m);
-      if (lead) {
+      if (lead && !opening.problem) {
         problem = render(lead[0]);
         text = text.replace(lead[0], () => "");
       }
     }
     if (text.trim()) folded.push({ key: m[2], title: FOLDED[m[2]], html: render(text) });
   }
-  return { decision, applying, problem, before: before.join(""), folded };
+  const missing = Object.keys(OPENING).filter((k) => !opening[k]);
+  if (missing.length && missing.length < 3) throw new Error(`opening section "${OPENING[missing[0]]}" is missing`);
+  return { decision, applying, problem, ...opening, problem_first: missing.length === 0, before: before.join(""), folded };
 }
 
 async function checkout({ repo, ref }) {
