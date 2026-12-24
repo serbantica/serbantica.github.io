@@ -16,7 +16,7 @@
     },
     {
       "text": "Scripts check first, an LLM only where a script cannot answer, a person where the intent itself is in question.",
-      "proof": "In [Catching the audacious agent](/cases/agent-change-guard/), fixed rules decide what may run and the LLM reviewer only advises."
+      "proof": "In [A 3 a.m. alarm: fix it or wake someone?](/cases/agent-change-guard/), fixed rules decide what may run and the LLM reviewer only advises."
     },
     {
       "text": "At every handoff the work is compared with the intent, not only with the previous step.",
