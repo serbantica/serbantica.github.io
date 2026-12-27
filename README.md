@@ -11,7 +11,7 @@ Built with [Eleventy](https://www.11ty.dev/) and deployed to GitHub Pages by Git
 
 ## Case pages
 
-Case pages are generated at build time from the README of each repository listed in [`src/_data/caseRepos.json`](src/_data/caseRepos.json). A case is built only when its README attests the publish check (`publish_check.passed: true` with a date). Until then, and while its repository is private, it is skipped.
+Case pages are generated at build time from the README of each repository listed in [`src/_data/caseRepos.json`](src/_data/caseRepos.json). A case is built only when its README attests the publish check (`publish_check.passed: true` with a date). Until then, and while its repository is private, it is skipped. If GitHub fails to serve a listed repository for any other reason, the build retries and then stops, so the published site stays as it was.
 
 To preview a case that is not yet attested, put its repository next to this one and run:
 
