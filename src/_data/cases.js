@@ -102,6 +102,11 @@ function parse(text, repo) {
   for (const k of ["need", "does", "agents"])
     if (data.solution && !data.solution[k]) throw new Error(`${repo}: solution.${k} is missing`);
   if (data.live_url && !/^https:\/\//.test(data.live_url)) throw new Error(`${repo}: live_url must be an https URL`);
+  // An embedded animation has to be on the site's own address: the page reads its height.
+  if (data.embed && !(data.embed.title && String(data.embed.url).startsWith("https://serbantica.github.io/")))
+    throw new Error(`${repo}: embed needs a title and a url on serbantica.github.io`);
+  for (const a of data.actions ?? [])
+    if (!a.label || !/^https:\/\//.test(a.url)) throw new Error(`${repo}: each action needs a label and an https url`);
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
   // Relative links point into the case repo.
   const base = `https://github.com/${repo}/blob/HEAD/`;

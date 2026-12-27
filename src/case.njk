@@ -14,11 +14,30 @@ eleventyComputed:
 <article class="case">
   {% if not c.attested %}<p class="preview-note">Preview only: the publish check is not attested.</p>{% endif %}
   {%- if c.hero %}
-  <img class="case-hero" src="/assets/cases/{{ c.slug }}/hero.svg" alt="" width="560" height="330">
+  <img class="case-hero{% if c.embed %} case-hero-small{% endif %}" src="/assets/cases/{{ c.slug }}/hero.svg" alt="" width="560" height="330">
   {%- endif %}
   <p class="muted case-kicker">{{ c.sector }} · {{ charter.threads[c.thread] or c.thread }}</p>
   <h1>{{ c.title }}</h1>
   <p class="lead">{{ c.summary }}</p>
+  {%- if c.actions %}
+  <p class="actions">{% for a in c.actions %}<a href="{{ a.url }}">{{ a.label }}</a>{% endfor %}</p>
+  {%- endif %}
+  {%- if c.embed %}
+  <iframe class="case-embed" src="{{ c.embed.url }}" title="{{ c.embed.title }}"></iframe>
+  <script>
+    // The animation is on this site's own address, so the frame can take the height of its content.
+    (() => {
+      const frame = document.querySelector(".case-embed");
+      const fit = () => {
+        const main = frame.contentDocument?.querySelector("main");
+        if (!main) return;
+        new frame.contentWindow.ResizeObserver(() => (frame.style.height = `${main.offsetHeight + 2}px`)).observe(main);
+      };
+      frame.addEventListener("load", fit);
+      if (frame.contentDocument?.readyState === "complete") fit();
+    })();
+  </script>
+  {%- endif %}
   {#- A case with the opening sections shows the situation first; stage and criteria come under "Where it stands". #}
   {%- set stage_line %}
   <p class="stage-line"><span class="stage stage-{{ e.stage }}">{{ e.stage }}</span>
