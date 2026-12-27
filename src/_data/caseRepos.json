@@ -6,5 +6,6 @@
   {"repo": "serbantica/school-air", "ref": "main"},
   {"repo": "serbantica/concierge", "ref": "main"},
   {"repo": "serbantica/bring-your-problem", "ref": "main"},
-  {"repo": "serbantica/agent-handoff-check", "ref": "main"}
+  {"repo": "serbantica/agent-handoff-check", "ref": "main"},
+  {"repo": "serbantica/agent-release-check", "ref": "main"}
 ]
