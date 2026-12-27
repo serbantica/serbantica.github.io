@@ -3,7 +3,9 @@
 //
 // A case is published only when its README attests the publish check
 // (publish_check.passed: true with a date, charter §10). Until then it is
-// skipped, and a private or unreachable repo is skipped the same way.
+// skipped, and a private or missing repo is skipped the same way. Any other failure
+// to read a listed repo stops the build, so the site already published stays live
+// instead of losing a case.
 //
 // For each built case, the build checks out the case repo, runs its tests and its
 // evaluation, and reads results/eval.json. The stage shown on the page is computed
@@ -26,12 +28,43 @@ const md = new MarkdownIt({ html: false, linkify: true });
 const THREADS = ["benefit-invariant", "multi-agent-flows", "human-ai"];
 const SECTIONS = ["## P — Problem", "## C — Criteria", "## F — Flow", "## R — Result", "## O — Only if asked"];
 
+// GitHub refuses or drops a request now and then: try again before giving up.
+// Returns the last response, or throws if there never was one.
+const RETRY_AFTER_S = [2, 5, 15, 30];
+async function fetchRetry(url) {
+  for (let i = 0; ; i++) {
+    let res, problem;
+    try {
+      res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (res.ok) return res;
+      problem = `HTTP ${res.status}`;
+    } catch (e) {
+      problem = e.cause?.code ?? e.message;
+    }
+    const wait = RETRY_AFTER_S[i];
+    console.log(`[cases] ${url}: ${problem}, ${wait ? `next try in ${wait} s` : "giving up"}`);
+    if (!wait) {
+      if (res) return res;
+      throw new Error(`cannot fetch ${url} (${problem})`);
+    }
+    await new Promise((done) => setTimeout(done, wait * 1000));
+  }
+}
+
+const tarball = ({ repo, ref }) => `https://codeload.github.com/${repo}/tar.gz/${ref}`;
+
+// Returns null only for a repo that is not public yet: both GitHub hosts answer 404.
 async function readReadme({ repo, ref }) {
   const dir = process.env.CASE_README_DIR;
   if (dir) return readFile(join(dir, repo.split("/")[1], "README.md"), "utf8");
-  const res = await fetch(`https://raw.githubusercontent.com/${repo}/${ref}/README.md`);
-  if (!res.ok) return null; // private or missing: not public yet
-  return res.text();
+  const res = await fetchRetry(`https://raw.githubusercontent.com/${repo}/${ref}/README.md`);
+  if (res.ok) return res.text();
+  if (res.status === 404) {
+    const archive = await fetchRetry(tarball({ repo, ref }));
+    await archive.body?.cancel();
+    if (archive.status === 404) return null;
+  }
+  throw new Error(`${repo}: README could not be read (HTTP ${res.status}). Build stopped so that no case disappears from the site; run it again.`);
 }
 
 // The page already shows the summary as its lead; drop the README's own copy
@@ -139,7 +172,7 @@ async function checkout({ repo, ref }) {
   const dir = process.env.CASE_README_DIR;
   if (dir) return join(dir, repo.split("/")[1]);
   const tmp = await mkdtemp(join(tmpdir(), "case-"));
-  const res = await fetch(`https://codeload.github.com/${repo}/tar.gz/${ref}`);
+  const res = await fetchRetry(tarball({ repo, ref }));
   if (!res.ok) throw new Error(`${repo}: cannot download ${ref} (${res.status})`);
   const tgz = join(tmp, "repo.tgz");
   const { writeFile } = await import("node:fs/promises");
@@ -219,7 +252,7 @@ export default async function () {
   for (const entry of repos) {
     const text = await readReadme(entry);
     if (text == null) {
-      console.log(`[cases] ${entry.repo}: README not reachable (private or missing), skipped`);
+      console.log(`[cases] ${entry.repo}: README not found (repo private or missing), skipped`);
       continue;
     }
     const c = parse(text, entry.repo);
