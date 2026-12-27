@@ -66,6 +66,12 @@ solution:                  # The case's card on the home page: what it offers, i
 declared_stage: concept    # Owner-declared only: concept | decision-model
 repo: ""                   # https://github.com/<owner>/<case-repo>
 live_url: ""               # Optional: where the product shows its criteria in use (charter §4), e.g. a static dashboard
+# embed:                   # Optional: an animation shown on the case page itself, under the title
+#   title: "What it shows, for a reader who cannot see it"
+#   url: "https://serbantica.github.io/..."
+# actions:                 # Optional: buttons under the title, for something the reader can take
+#   - label: "Download the skill"
+#     url: "https://..."
                            # The live page must link back, at its top, to its case page (https://serbantica.github.io/cases/<repo-name>/) and to the home page
 intent_owner: ""           # Who holds the mandate to change the intent
 publish_check:
