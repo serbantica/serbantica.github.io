@@ -43,6 +43,12 @@ blockquote { margin: 1rem 0; padding: 0.25rem 1rem; border-left: 3px solid var(-
 .muted { color: var(--muted); }
 .lead { font-size: 1.15rem; color: var(--body); margin: 0.5rem 0 0; }
 .case-embed { display: block; width: 100%; height: 540px; margin: 1.1rem 0 0; border: 0; }
+.command { margin: 1.25rem 0 0; padding: 0.9rem 1.1rem; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius); }
+.command p { margin: 0; }
+.command-title { font-weight: 600; }
+.command pre { margin: 0.5rem 0; padding: 0.7rem 0.9rem; background: var(--bg); }
+.command code { font-size: 1.05rem; font-weight: 600; user-select: all; }
+.command-note { font-size: 0.95rem; color: var(--body); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
 .actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 1.1rem; border: 1px solid var(--accent); border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none; }
 .actions a:first-child { background: var(--accent); color: #fff; }

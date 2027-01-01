@@ -105,6 +105,11 @@ function parse(text, repo) {
   // An embedded animation has to be on the site's own address: the page reads its height.
   if (data.embed && !(data.embed.title && String(data.embed.url).startsWith("https://serbantica.github.io/")))
     throw new Error(`${repo}: embed needs a title and a url on serbantica.github.io`);
+  // The one command that starts something a reader can use, shown under the title.
+  if (data.command) {
+    if (!data.command.run || !data.command.note) throw new Error(`${repo}: command needs run and note`);
+    data.command.note_html = md.renderInline(data.command.note, {});
+  }
   for (const a of data.actions ?? [])
     if (!a.label || !/^https:\/\//.test(a.url)) throw new Error(`${repo}: each action needs a label and an https url`);
   for (const h of SECTIONS) if (!body.includes(h)) throw new Error(`${repo}: missing section "${h}"`);
