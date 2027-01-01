@@ -69,6 +69,9 @@ live_url: ""               # Optional: where the product shows its criteria in u
 # embed:                   # Optional: an animation shown on the case page itself, under the title
 #   title: "What it shows, for a reader who cannot see it"
 #   url: "https://serbantica.github.io/..."
+# command:                 # Optional: the one command that starts it, highlighted under the title
+#   run: "uvx ..."
+#   note: "What it needs and what it does to the reader's files; Markdown links allowed"
 # actions:                 # Optional: buttons under the title, for something the reader can take
 #   - label: "Download the skill"
 #     url: "https://..."
